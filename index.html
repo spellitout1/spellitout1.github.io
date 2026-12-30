@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Spell it out: free spelling lessons and practice</title>
-<meta name="description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.">
+<meta name="description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons, five new words every day, and practice with your own list. No sign-up.">
 <link rel="canonical" href="https://spellitout1.github.io/">
 <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#1d5fd0">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Spell it out"><meta property="og:url" content="https://spellitout1.github.io/">
-<meta property="og:title" content="Spell it out: free spelling lessons and practice"><meta property="og:description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.">
+<meta property="og:title" content="Spell it out: free spelling lessons and practice"><meta property="og:description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons, five new words every day, and practice with your own list. No sign-up.">
 <meta property="og:image" content="https://spellitout1.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spell it out, in colorful letter magnets, next to a smiling pencil">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spell it out","url":"https://spellitout1.github.io/","description":"Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.","inLanguage":"en-US"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spell it out","url":"https://spellitout1.github.io/","description":"Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons, five new words every day, and practice with your own list. No sign-up.","inLanguage":"en-US"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#17202e;--soft:#525c6b;--hero:#1d5fd0;--hero2:#2f70df;--card:#fff;--line:#a9c8f2;--red:#d3283c;--pink:#ffe0e3;--sun:#ffcf2b;--sunband:#ffcf2b;--good:#0a7a47;--edge:#dbe3ee;--hear:#1d5fd0;--hearink:#fff;--focus:#fff9e0;
@@ -31,6 +31,8 @@ h1{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:clamp(26px,5vw,38px);line-
 h1 i{width:1.08em;height:1.24em}h1 i:nth-child(odd){rotate:-4deg}h1 i:nth-child(even){rotate:3deg}
 .m0{background:var(--m0)}.m1{background:var(--m1)}.m2{background:var(--m2)}.m3{background:var(--m3)}.m4{background:var(--m4)}.m5{background:var(--sun);color:#17202e}
 nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{color:#fff;padding:9px 0;text-underline-offset:4px}
+.daily{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;background:#0000003d;border-radius:18px;padding:14px 20px;margin:6px 0 22px}.daily>div:first-child{flex:1 1 260px}.daily h2{font-size:24px}.wk{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+#week{display:flex;gap:4px}#week i{display:grid;place-items:center;width:28px;height:32px;border-radius:7px;font-style:normal;font-weight:700;font-size:15px;background:#fff;color:#17202e}#week .did{background:var(--sun)}#week .today{outline:3px solid var(--sun);outline-offset:2px}#dayGo{min-width:104px}
 .play{display:grid;grid-template:"m c" auto "r c" 1fr/minmax(0,1fr) minmax(0,1.9fr);gap:20px clamp(20px,3vw,40px);margin-top:10px}
 .pal{grid-area:m;display:flex;align-items:center;gap:20px}.pal svg{flex:none;width:clamp(92px,12vw,140px);overflow:visible}
 .bubble{position:relative;background:#fff;color:#17202e;border-radius:18px;padding:12px 16px;font-size:18px;line-height:1.35;font-weight:700}
@@ -68,7 +70,7 @@ button.go{background:var(--sun);border-color:var(--sun);color:#17202e;box-shadow
 .band{padding-block:clamp(36px,5.5vw,68px);position:relative}
 .lead{max-width:64ch;margin:8px 0 0}.total{display:flex;align-items:center;gap:8px;font-weight:700}
 h3.group{margin:30px 0 12px}
-.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.map{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:16px;list-style:none;margin:0;padding:0}
 .map button{width:100%;height:100%;padding:0;border-radius:18px;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:translate .15s}
 .map button:hover{translate:0 -4px}.map .now{border-color:var(--ink)}
 .pat{display:grid;place-items:center;height:92px;font-size:46px;font-weight:700;color:#fff;width:100%;line-height:1}.pat.m5{color:#17202e}
@@ -81,12 +83,13 @@ h3.group{margin:30px 0 12px}
 .steps b{display:block;font:600 27px Fredoka,Andika,sans-serif}.steps .tile{font-size:38px;margin-bottom:10px}
 footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 .bit{position:absolute;top:-24px;width:13px;height:20px;border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{to{translate:var(--x) 760px;rotate:700deg;opacity:.2}}
-@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.play{grid-template:"m" "c" "r"/minmax(0,1fr)}.pal svg{width:74px}}
+@media(max-width:860px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.play{grid-template:"m" "c" "r"/minmax(0,1fr)}.pal svg{width:74px}}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pat{height:70px;font-size:32px}.map .txt{padding:10px 12px}.map b{font-size:17px}.hero nav{gap:0 16px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main><div class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
 <div class="wrap"><header class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></header>
+<section class="daily" id="daily"><div><h2>Daily challenge</h2><p id="dayText"></p></div><div class="wk"><b id="streak"></b><span id="week" role="img"></span></div><button class="go" id="dayGo" type="button">Start</button></section>
 <div class="play" id="practice">
 <div class="pal"><svg id="pal" class="ask" viewBox="0 0 140 210" aria-hidden="true">
 <path d="M33 118Q8 122 6 96M107 118Q134 116 134 90" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round"/>
@@ -156,13 +159,125 @@ const L=[
 // Big pattern shown on each lesson card, and how the cards are grouped: heading, first lesson, end
 const PAT=['ck','a_e','ai','ff','nn','e+ing','y→i','ie','ce','kn','tion','their','mis+','?!'],G=[['Start here',0,4],['Adding endings',4,7],['Tricky patterns',7,11],['Level up',11,14]];
 const YES=['Yes! Nailed it.','That’s right!','Perfect spelling.','You got it!'],pickOne=a=>a[Math.random()*a.length|0];
+// Daily challenge: 100 words, five a day, the same five for everyone on a given date.
+// Each line is "word|sentence with _|memory tip", like the lessons. Keep the total a multiple of five.
+const D=[
+"accident|It was an _, not on purpose.|Two c’s: ac-ci-dent.",
+"address|Write your _ on the envelope.|Add your address: two d’s, two s’s.",
+"again|Let’s play that song _.",
+"against|He leaned _ the wall.",
+"almost|We are _ there.|One l: all loses an l.",
+"already|I have _ eaten.|One l, one word.",
+"although|_ it rained, we had fun.|al + though",
+"always|She _ locks the door.|One l: al-ways.",
+"answer|Raise your hand if you know the _.|There is a silent w.",
+"appear|Stars _ at night.|Two p’s, then ear.",
+"argument|They had an _ about money.|Argue drops its e.",
+"athlete|The _ trained every day.|Only two parts: ath-lete.",
+"awful|The milk smelled _.|The ending -ful has one l.",
+"balloon|The _ floated away.|Two l’s and two o’s, like ball.",
+"bargain|I got a _ at the sale.|There is gain in a bargain.",
+"believable|Her story was _.|Believe drops its e.",
+"bicycle|He rides his _ to work.|bi + cycle",
+"bought|She _ a new phone.",
+"breakfast|We had eggs for _.|You break your fast.",
+"breathe|_ in through your nose.|Breathe has an e at the end. A breath does not.",
+"brought|Who _ the snacks?|From bring, so keep the r.",
+"build|They will _ a house.|U and I build.",
+"business|She runs her own _.|There is a bus in business.",
+"calendar|Check the _ for the date.|It ends in -dar.",
+"careful|Be _ on the ice.|care + ful, one l.",
+"caught|He _ the ball.",
+"certain|Are you _ about that?|It ends in -tain.",
+"chocolate|I love _ cake.|Say it as choc-o-late.",
+"choose|_ your favorite color.|Two o’s. Chose is the past.",
+"clothes|Fold the clean _.|There is cloth in clothes.",
+"column|Add up the numbers in this _.|Silent n at the end.",
+"committee|The _ voted yes.|Double m, double t, double e.",
+"congratulations|_ on your new job!|There is a t in the middle: con-grat.",
+"cough|Cover your mouth when you _.",
+"daughter|Their _ is six years old.",
+"debt|He paid off his _.|Silent b.",
+"describe|Can you _ the car?|It starts with de-.",
+"dessert|We had pie for _.|Two s’s, because you want seconds.",
+"dictionary|Look it up in the _.",
+"difficult|The test was _.|Two f’s: dif-fi-cult.",
+"disappoint|I don’t want to _ you.|dis + appoint: one s, two p’s.",
+"doctor|The _ will see you now.|It ends in -or.",
+"doubt|I _ it will snow.|Silent b.",
+"early|She woke up _.|There is an ear in early.",
+"eighth|He finished in _ place.|eight + h",
+"embarrass|Please don’t _ me.|Two r’s and two s’s.",
+"enough|We have _ food for everyone.",
+"environment|Recycling helps the _.|There is iron in the middle: env-iron-ment.",
+"exaggerate|Don’t _ how big the fish was.|Two g’s.",
+"excellent|You did an _ job.|There is a cell in excellent.",
+"exercise|I _ three times a week.|No c after the x.",
+"experience|She has years of _.",
+"familiar|That face looks _.|There is a liar in familiar.",
+"favorite|Blue is my _ color.",
+"February|Valentine’s Day is in _.|There is an r after the b: Feb-ru-ary.",
+"foreign|He speaks a _ language.|A reign is in foreign.",
+"forty|There are _ chairs in the room.|Four loses its u.",
+"government|The _ passed a new law.|govern + ment",
+"grammar|Good _ makes writing clear.|It ends in -ar, not -er.",
+"grateful|I am _ for your help.|It starts like grate, not great.",
+"guarantee|This comes with a _.|It starts with gua-.",
+"guard|The _ stood by the gate.|Silent u after the g.",
+"guess|Take a _.|Silent u after the g.",
+"half|Cut the sandwich in _.|Silent l.",
+"height|What is your _?|eight with an h in front.",
+"hospital|She works at the _.",
+"immediately|Call me _.|immediate + ly",
+"independent|My son is very _.|It ends in -ent.",
+"interesting|That was an _ book.|interest + ing",
+"jewelry|She sells handmade _.|jewel + ry",
+"knowledge|Reading builds _.|You know the ledge: know-ledge.",
+"language|English is my first _.",
+"laugh|His jokes make me _.",
+"library|I borrowed a book from the _.|There are two r’s: li-brar-y.",
+"license|She got her driver’s _.|First c, then s.",
+"maintenance|The car needs _.|The middle is ten: main-ten-ance.",
+"minute|Wait just a _.",
+"muscle|He pulled a _ in his leg.|Silent c.",
+"neither|_ of them came.",
+"ninety|My grandmother is _ years old.|nine + ty: keep the e.",
+"noticeable|The stain is barely _.|Keep the e after soft c.",
+"occasion|We dress up for a special _.|Two c’s, one s.",
+"occurred|The accident _ at noon.|Two c’s and two r’s.",
+"opposite|Hot is the _ of cold.|Two p’s, one s.",
+"parallel|The two streets are _.|The two l’s in the middle are parallel lines.",
+"people|Many _ came to the show.|Say it as pe-o-ple.",
+"probably|It will _ rain.|Three parts: prob-ab-ly.",
+"pronunciation|The _ of that word is hard.|It has nun in it, not noun.",
+"quiet|Please be _ in the library.|Qui-et has two parts. Quite has the e last.",
+"recommend|Can you _ a good movie?|re + commend: one c, two m’s.",
+"restaurant|We ate at a new _.|There is an au in the middle: rest-au-rant.",
+"rhythm|Clap to the _ of the song.|Rhythm helps your two hips move.",
+"schedule|What is your _ this week?",
+"sincerely|I _ thank you.|sincere + ly",
+"surprise|The party was a _.|There is an r before the p: sur-prise.",
+"through|We drove _ the tunnel.",
+"vacuum|Please _ the rug.|One c, two u’s.",
+"vegetable|A carrot is a _.|There is a table in vegetable: vege-table.",
+"whether|I don’t know _ to go or stay.|This one has an h, unlike the weather outside.",
+"yesterday|It rained _."
+];
 const info=Object.create(null);L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
-const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0};
+D.forEach((s,i)=>{const[w,c,t]=s.split('|');info[w]={c,t};D[i]=w});
+const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0,daily:{}};
 try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-for(const k of['best','tricky'])if(!P[k]||typeof P[k]!=='object')P[k]={};if(typeof P.own!=='string')P.own='';
+for(const k of['best','tricky','daily'])if(!P[k]||typeof P[k]!=='object')P[k]={};if(typeof P.own!=='string')P.own='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 let S; // current round: src, q (queue), i, phase, first (results of first tries), seen, peeked
-const words=src=>src==='own'?ownWords():src==='tricky'?Object.keys(P.tricky):L[src][3];
+// Days are whole numbers counted from the viewer's own calendar date
+const today=()=>{const d=new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5};
+function dailyWords(day){const n=D.length/5,o=[...D];let r=Math.floor(day/n)+1; // a new mix each time the list runs out
+  const rnd=()=>{r=(r+0x6D2B79F5)|0;let t=Math.imul(r^r>>>15,1|r);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  for(let i=o.length;--i;){const j=rnd()*(i+1)|0;[o[i],o[j]]=[o[j],o[i]]}
+  return o.slice(day%n*5,day%n*5+5)}
+function streak(){let d=today(),n=0;if(!has(P.daily,d))d--;while(has(P.daily,d)){n++;d--}return n}
+const words=src=>src==='daily'?dailyWords(today()):src==='own'?ownWords():src==='tricky'?Object.keys(P.tricky):L[src][3];
 const clean=s=>s.normalize('NFC').trim().replace(/[’‘`]/g,"'").replace(/\s+/g,' ');
 const WORD=/^[\p{L}][\p{L}\p{M}' -]{0,39}$/u,ownRaw=()=>$('own').value.split(/[\n,;]+/).map(clean).filter(Boolean);
 const ownWords=()=>[...new Map(ownRaw().filter(w=>WORD.test(w)).map(w=>[w.toLowerCase(),w])).values()];
@@ -195,16 +310,16 @@ function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return
 
 function start(src){const q=[...words(src)];if(!q.length)return;
   for(let i=q.length;i--;){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}
-  S={src,q,n:q.length,i:0,phase:'ask',first:{},peeked:0,html:'',log:[],run:0,mood:'ask',msg:'Listen, then spell the word.'};if(typeof src==='number'){P.l=src;save()}
+  S={src,day:today(),q,n:q.length,i:0,phase:'ask',first:{},peeked:0,html:'',log:[],run:0,mood:'ask',msg:'Listen, then spell the word.'};if(typeof src==='number'){P.l=src;save()}
   $('answer').value='';$('note').textContent='';draw()}
 function draw(){
   const {src,phase}=S,l=L[src],w=W(),done=phase==='done';
-  $('pick').innerHTML=L.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('')+(src==='own'?'<option value="own">My own words</option>':'')+(src==='tricky'?'<option value="tricky">Words to work on</option>':'');
+  $('pick').innerHTML=L.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('')+'<option value="daily">Daily challenge</option>'+(src==='own'?'<option value="own">My own words</option>':'')+(src==='tricky'?'<option value="tricky">Words to work on</option>':'');
   $('pick').value=src;
   $('count').textContent=done?'Round finished':`Word ${S.i+1} of ${S.q.length}`;
   $('dots').innerHTML=S.q.map((x,i)=>`<i class="${i in S.log?(S.log[i]?'y':'n'):i===S.i&&!done?'now':''}"></i>`).join('');
-  $('rt').textContent=l?l[0]:src==='own'?'My own words':'Words to work on';
-  $('rr').textContent=l?l[1]:'Listen to the word, or show it for a moment, then spell it from memory.';
+  $('rt').textContent=l?l[0]:src==='daily'?'Daily challenge':src==='own'?'My own words':'Words to work on';
+  $('rr').textContent=l?l[1]:src==='daily'?'Five words for today, a little harder than the lessons. Everyone gets the same five.':'Listen to the word, or show it for a moment, then spell it from memory.';
   $('rx').textContent=l?l[2]:'Missed words come back before the round ends.';
   $('msg').textContent=S.msg;$('pal').setAttribute('class',S.mood);
   $('note').hidden=done;if(done)$('clue').textContent='';
@@ -212,22 +327,29 @@ function draw(){
   for(const b of['hear','slow','peek'])$(b).hidden=done;
   $('sent').hidden=done||!clue(w);$('peek').disabled=phase!=='ask';
   $('answer').parentNode.hidden=done;$('answer').readOnly=phase==='right';type();
-  $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See my stars'):typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
+  $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See my stars'):src==='daily'?'Back to the lessons':typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
   $('out').innerHTML=S.html;
+  drawDaily();
   $('total').innerHTML=`<span class="stars"><svg class="on" viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg></span>${L.reduce((n,_,i)=>n+got(P.best[i]),0)} of ${L.length*3} stars`;
   $('map').innerHTML=G.map(([h,a,b])=>`<h3 class="group">${h}</h3><ul class="map">${L.slice(a,b).map((x,k)=>{const i=a+k;return`<li><button type="button" data-l="${i}" class="${i===src?'now':''}"><span class="pat m${i%6}" aria-hidden="true">${PAT[i]}</span><span class="txt"><b>${i+1}. ${x[0]}</b>${stars(got(P.best[i]))}</span></button></li>`}).join('')}</ul>`).join('');
   const t=Object.keys(P.tricky);$('tricky').innerHTML=t.length?t.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>No missed words yet.</span>';$('trickyGo').disabled=!t.length}
+function drawDaily(){const t=today(),done=has(P.daily,t),n=streak(),sun=t-new Date().getDay(),wk=[0,1,2,3,4,5,6].map(i=>has(P.daily,sun+i));
+  $('dayText').textContent=done?`Done for today: ${P.daily[t]} of 5 on the first try. Five new words tomorrow.`:`Five words for ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}`;
+  $('streak').textContent=n?`${n}-day streak`:'Start a streak';
+  $('week').innerHTML=wk.map((d,i)=>`<i class="${d?'did':''} ${sun+i===t?'today':''}">${d?'✓':'SMTWTFS'[i]}</i>`).join('');
+  $('week').setAttribute('aria-label',`${wk.filter(Boolean).length} of 7 days done this week`);
+  $('dayGo').textContent=done?'Play it again':'Start'}
 function result(ok){const w=W();S.log[S.i]=ok;S.run=ok?S.run+1:0;
   if(!has(S.first,w))S.first[w]=ok;
   if(ok){if(has(P.tricky,w)&&--P.tricky[w]<1)delete P.tricky[w]}
   else{P.tricky[w]=2;if(!S.q.slice(S.i+1).includes(w))S.q.push(w)}save()}
 $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
-  if(S.phase==='done'){const n=typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
+  if(S.phase==='done'){const n=S.src==='daily'?P.l:typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
   if(S.phase==='right'){
     if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.mood='ask';S.msg=S.first[W()]===false?'This one is back. You can do it.':'Listen, then spell the word.';S.peeked=0;a.value='';draw();a.focus();saySentence()}
-    else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);save();
+    else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);if(S.src==='daily'&&!has(P.daily,S.day))P.daily[S.day]=r;save();
       const m=Object.keys(S.first).filter(x=>!S.first[x]);S.phase='done';S.mood='yes';S.msg=m.length?'Round finished. Nice work!':'A perfect round!';
-      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+'<br>';party();draw()}
+      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}Come back tomorrow for five new words.</p>`:'')+'<br>';party();draw()}
     return}
   if(!a.value.trim()){a.focus();return}
   const ok=norm(a.value)===norm(w),tip=(info[w]?.t?`<p>${esc(info[w].t)}</p>`:'')+(ok&&/^\p{Lu}/u.test(w)&&!/^\p{Lu}/u.test(clean(a.value))?`<p>Remember the capital letter: <b>${esc(w)}</b>.</p>`:'');
@@ -246,6 +368,9 @@ $('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySen
 $('map').onclick=e=>{const b=e.target.closest('button');if(b){start(+b.dataset.l);jump()}};
 $('own').value=P.own;$('own').oninput=()=>{P.own=$('own').value;save()};
 $('ownGo').onclick=()=>{if(!ownWords().length){$('ownNote').textContent=ownRaw().length?'Use letters only, with no numbers or symbols.':'Type at least one word first.';return}const bad=ownRaw().filter(w=>!WORD.test(w));$('ownNote').textContent=bad.length?`Skipped: ${bad.join(', ')}. Words can only have letters.`:'';start('own');jump()};
+$('dayGo').onclick=()=>{start('daily');jump()};
+// A tab left open overnight picks up the new day
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)drawDaily()});
 $('trickyGo').onclick=()=>{start('tricky');jump()};
 $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addEventListener(e,type);
 $('answer').onclick=e=>{const n=e.target.value.length;e.target.setSelectionRange(n,n);type()};
