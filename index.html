@@ -52,6 +52,7 @@ button.go{background:var(--sun);border-color:var(--sun);color:#17202e;box-shadow
 #hear{background:var(--hear);color:var(--hearink);border-color:#0000;display:inline-flex;align-items:center;gap:10px}#hear svg{width:24px;height:24px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}.hero nav :focus-visible{outline-color:var(--sun)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
+#clue,.lines{scroll-margin-top:8px}
 #clue{font-size:clamp(21px,3vw,28px);line-height:1.35;margin:18px 0 14px}
 .lines{position:relative;min-height:clamp(96px,13vw,122px);margin:18px 0;border-top:2px solid var(--line);border-bottom:3px solid var(--red);cursor:text;display:flex;align-items:center;padding:12px 6px}
 .lines::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dashed var(--line)}
@@ -84,7 +85,7 @@ h3.group{margin:30px 0 12px}
 footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 .bit{position:absolute;top:-24px;width:13px;height:20px;border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{to{translate:var(--x) 760px;rotate:700deg;opacity:.2}}
 @media(max-width:860px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.play{grid-template:"m" "c" "r"/minmax(0,1fr)}.pal svg{width:74px}}
-@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pat{height:70px;font-size:32px}.map .txt{padding:10px 12px}.map b{font-size:17px}.hero nav{gap:0 16px;font-size:16px}}
+@media(max-width:640px){#form .row{gap:8px}#form .row button{padding:8px 13px;font-size:16px}.lines{min-height:84px;margin:12px 0;padding-block:8px}#clue{margin:14px 0 10px}.two{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pat{height:70px;font-size:32px}.map .txt{padding:10px 12px}.map b{font-size:17px}.hero nav{gap:0 16px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style></head><body>
 <main><div class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
@@ -266,8 +267,10 @@ const D=[
 const info=Object.create(null);L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
 D.forEach((s,i)=>{const[w,c,t]=s.split('|');info[w]={c,t};D[i]=w});
 const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0,daily:{}};
-try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
-for(const k of['best','tricky','daily'])if(!P[k]||typeof P[k]!=='object')P[k]={};if(typeof P.own!=='string')P.own='';
+function load(){try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+  for(const k of['best','tricky','daily'])if(!P[k]||typeof P[k]!=='object')P[k]={};if(typeof P.own!=='string')P.own='';
+  for(const d in P.daily)if(!(Number.isInteger(P.daily[d])&&P.daily[d]>=0&&P.daily[d]<=5))delete P.daily[d]}
+load();
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 let S; // current round: src, q (queue), i, phase, first (results of first tries), seen, peeked
 // Days are whole numbers counted from the viewer's own calendar date
@@ -327,9 +330,10 @@ function draw(){
   for(const b of['hear','slow','peek'])$(b).hidden=done;
   $('sent').hidden=done||!clue(w);$('peek').disabled=phase!=='ask';
   $('answer').parentNode.hidden=done;$('answer').readOnly=phase==='right';type();
-  $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See my stars'):src==='daily'?'Back to the lessons':typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
+  $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See my stars'):src==='daily'||src==='tricky'?'Back to the lessons':typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
   $('out').innerHTML=S.html;
-  drawDaily();
+  drawSaved()}
+function drawSaved(){const{src}=S;drawDaily();
   $('total').innerHTML=`<span class="stars"><svg class="on" viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg></span>${L.reduce((n,_,i)=>n+got(P.best[i]),0)} of ${L.length*3} stars`;
   $('map').innerHTML=G.map(([h,a,b])=>`<h3 class="group">${h}</h3><ul class="map">${L.slice(a,b).map((x,k)=>{const i=a+k;return`<li><button type="button" data-l="${i}" class="${i===src?'now':''}"><span class="pat m${i%6}" aria-hidden="true">${PAT[i]}</span><span class="txt"><b>${i+1}. ${x[0]}</b>${stars(got(P.best[i]))}</span></button></li>`}).join('')}</ul>`).join('');
   const t=Object.keys(P.tricky);$('tricky').innerHTML=t.length?t.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>No missed words yet.</span>';$('trickyGo').disabled=!t.length}
@@ -344,12 +348,12 @@ function result(ok){const w=W();S.log[S.i]=ok;S.run=ok?S.run+1:0;
   if(ok){if(has(P.tricky,w)&&--P.tricky[w]<1)delete P.tricky[w]}
   else{P.tricky[w]=2;if(!S.q.slice(S.i+1).includes(w))S.q.push(w)}save()}
 $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
-  if(S.phase==='done'){const n=S.src==='daily'?P.l:typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
+  if(S.phase==='done'){const n=S.src==='daily'||S.src==='tricky'?P.l:typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
   if(S.phase==='right'){
-    if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.mood='ask';S.msg=S.first[W()]===false?'This one is back. You can do it.':'Listen, then spell the word.';S.peeked=0;a.value='';draw();a.focus();saySentence()}
+    if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.mood='ask';S.msg=S.first[W()]===false?'This one is back. You can do it.':'Listen, then spell the word.';S.peeked=0;a.value='';draw();a.focus({preventScroll:true});show($('clue'));saySentence()}
     else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);if(S.src==='daily'&&!has(P.daily,S.day))P.daily[S.day]=r;save();
       const m=Object.keys(S.first).filter(x=>!S.first[x]);S.phase='done';S.mood='yes';S.msg=m.length?'Round finished. Nice work!':'A perfect round!';
-      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}Come back tomorrow for five new words.</p>`:'')+(S.src==='daily'||typeof S.src==='number'?'<p><button type="button" id="copy">Copy my score</button></p>':'')+'<br>';party();draw()}
+      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}${S.day===today()?'Come back tomorrow for five new words.':'Five new words are ready now.'}</p>`:'')+(S.src==='daily'||typeof S.src==='number'?'<p><button type="button" id="copy">Copy my score</button></p>':'')+'<br>';party();draw()}
     return}
   if(!a.value.trim()){a.focus();return}
   const ok=norm(a.value)===norm(w),tip=(info[w]?.t?`<p>${esc(info[w].t)}</p>`:'')+(ok&&/^\p{Lu}/u.test(w)&&!/^\p{Lu}/u.test(clean(a.value))?`<p>Remember the capital letter: <b>${esc(w)}</b>.</p>`:'');
@@ -358,11 +362,14 @@ $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
   else if(ok){result(!S.peeked);S.phase='right';S.mood='yes';S.msg=S.peeked?'Right! It will come back so you can try without looking.':S.run>2?`${S.run} in a row!`:pickOne(YES);S.html=tip}
   else{result(false);const v=clean(a.value),[m,n]=diff(v,w);S.phase='copy';S.mood='no';S.msg='Close! Look at the yellow letters, then type the word again.';
     S.html=`<p>You wrote:</p>${line(v,i=>m[i]?'ok':'bad')}<p>Correct spelling:</p>${line(w,i=>n[i]?'ok':'fix')}${tip}`;a.value=''}
-  draw();if(S.phase==='right')$('go').focus();else a.focus()};
+  draw();if(S.phase==='right')$('go').focus();else{a.focus({preventScroll:true});show(a.parentNode)}};
+// On small screens the keyboard covers half the page, so bring the part that matters to the top
+const show=e=>{if(innerWidth<=860||innerHeight<620)e.scrollIntoView({block:'start'})};
+$('go').onclick=e=>{if(e.detail>1)e.preventDefault()}; // a double tap counts once
 // Holding Enter down must not skip past the feedback
 $('form').onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
 $('hear').onclick=()=>{say(W());$('answer').focus()};$('slow').onclick=()=>{say(W(),.45);$('answer').focus()};$('sent').onclick=()=>{saySentence();$('answer').focus()};
-$('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p>`+line(w,()=>'ok');$('answer').focus();clearTimeout(say.p);say.p=setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
+$('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p>`+line(w,()=>'ok');$('answer').focus({preventScroll:true});show($('answer').parentNode);clearTimeout(say.p);say.p=setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
 const jump=()=>{$('practice').scrollIntoView();$('answer').focus({preventScroll:true});saySentence()};
 $('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySentence()};
 $('map').onclick=e=>{const b=e.target.closest('button');if(b){start(+b.dataset.l);jump()}};
@@ -381,6 +388,8 @@ $('dayCopy').onclick=e=>copy(dayScore(today()),e.currentTarget);
 $('out').onclick=e=>{if(e.target.id==='copy')copy(S.src==='daily'?dayScore(S.day):lessonScore(),e.target)};
 $('dayGo').onclick=()=>{start('daily');jump()};
 // A tab left open overnight picks up the new day
+// Another tab saved: take its progress so this tab does not write over it
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&S){load();if(document.activeElement!==$('own'))$('own').value=P.own;drawSaved()}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)drawDaily()});
 $('trickyGo').onclick=()=>{start('tricky');jump()};
 $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addEventListener(e,type);
