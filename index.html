@@ -89,7 +89,7 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 </style></head><body>
 <main><div class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
 <div class="wrap"><header class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></header>
-<section class="daily" id="daily"><div><h2>Daily challenge</h2><p id="dayText"></p></div><div class="wk"><b id="streak"></b><span id="week" role="img"></span></div><button class="go" id="dayGo" type="button">Start</button></section>
+<section class="daily" id="daily"><div><h2>Daily challenge</h2><p id="dayText"></p></div><div class="wk"><b id="streak"></b><span id="week" role="img"></span></div><div class="row"><button class="go" id="dayGo" type="button">Start</button><button id="dayCopy" type="button" hidden>Copy my score</button></div></section>
 <div class="play" id="practice">
 <div class="pal"><svg id="pal" class="ask" viewBox="0 0 140 210" aria-hidden="true">
 <path d="M33 118Q8 122 6 96M107 118Q134 116 134 90" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round"/>
@@ -338,7 +338,7 @@ function drawDaily(){const t=today(),done=has(P.daily,t),n=streak(),sun=t-new Da
   $('streak').textContent=n?`${n}-day streak`:'Start a streak';
   $('week').innerHTML=wk.map((d,i)=>`<i class="${d?'did':''} ${sun+i===t?'today':''}">${d?'✓':'SMTWTFS'[i]}</i>`).join('');
   $('week').setAttribute('aria-label',`${wk.filter(Boolean).length} of 7 days done this week`);
-  $('dayGo').textContent=done?'Play it again':'Start'}
+  $('dayGo').textContent=done?'Play it again':'Start';$('dayCopy').hidden=!done}
 function result(ok){const w=W();S.log[S.i]=ok;S.run=ok?S.run+1:0;
   if(!has(S.first,w))S.first[w]=ok;
   if(ok){if(has(P.tricky,w)&&--P.tricky[w]<1)delete P.tricky[w]}
@@ -349,7 +349,7 @@ $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
     if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.mood='ask';S.msg=S.first[W()]===false?'This one is back. You can do it.':'Listen, then spell the word.';S.peeked=0;a.value='';draw();a.focus();saySentence()}
     else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);if(S.src==='daily'&&!has(P.daily,S.day))P.daily[S.day]=r;save();
       const m=Object.keys(S.first).filter(x=>!S.first[x]);S.phase='done';S.mood='yes';S.msg=m.length?'Round finished. Nice work!':'A perfect round!';
-      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}Come back tomorrow for five new words.</p>`:'')+'<br>';party();draw()}
+      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}Come back tomorrow for five new words.</p>`:'')+(S.src==='daily'||typeof S.src==='number'?'<p><button type="button" id="copy">Copy my score</button></p>':'')+'<br>';party();draw()}
     return}
   if(!a.value.trim()){a.focus();return}
   const ok=norm(a.value)===norm(w),tip=(info[w]?.t?`<p>${esc(info[w].t)}</p>`:'')+(ok&&/^\p{Lu}/u.test(w)&&!/^\p{Lu}/u.test(clean(a.value))?`<p>Remember the capital letter: <b>${esc(w)}</b>.</p>`:'');
@@ -368,6 +368,17 @@ $('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySen
 $('map').onclick=e=>{const b=e.target.closest('button');if(b){start(+b.dataset.l);jump()}};
 $('own').value=P.own;$('own').oninput=()=>{P.own=$('own').value;save()};
 $('ownGo').onclick=()=>{if(!ownWords().length){$('ownNote').textContent=ownRaw().length?'Use letters only, with no numbers or symbols.':'Type at least one word first.';return}const bad=ownRaw().filter(w=>!WORD.test(w));$('ownNote').textContent=bad.length?`Skipped: ${bad.join(', ')}. Words can only have letters.`:'';start('own');jump()};
+// Copy a score with the link, without giving away any words
+const SITE='https://spellitout1.github.io';
+function dayScore(day){const r=P.daily[day],n=streak(),d=new Date(day*864e5).toLocaleDateString('en-US',{timeZone:'UTC',month:'long',day:'numeric'});
+  return`Spell it out daily challenge, ${d}\n${'⭐'.repeat(r)}${'⚪'.repeat(5-r)} ${r} of 5${n>1?`\n${n}-day streak`:''}\nCan you beat me? ${SITE}`}
+function lessonScore(){const r=Object.values(S.first).filter(Boolean).length;return`I got ${r} of ${S.n} in “${L[S.src][0]}” on Spell it out.\nCan you beat me? ${SITE}`}
+async function copy(text,b){let ok=0;try{await navigator.clipboard.writeText(text);ok=1}catch{
+    const t=document.createElement('textarea');t.value=text;t.readOnly=true;t.style.cssText='position:fixed;top:0;opacity:0';document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove();b.focus()}
+  b.textContent=ok?'Copied!':'Could not copy';$('msg').textContent=ok?'Score copied! Paste it in a message to a friend.':'Your browser blocked copying. Try a screenshot instead.';
+  clearTimeout(b.t);b.t=setTimeout(()=>b.textContent='Copy my score',2500)}
+$('dayCopy').onclick=e=>copy(dayScore(today()),e.currentTarget);
+$('out').onclick=e=>{if(e.target.id==='copy')copy(S.src==='daily'?dayScore(S.day):lessonScore(),e.target)};
 $('dayGo').onclick=()=>{start('daily');jump()};
 // A tab left open overnight picks up the new day
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)drawDaily()});
