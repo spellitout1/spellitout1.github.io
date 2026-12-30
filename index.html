@@ -1,7 +1,15 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Spell it out</title>
-<meta name="claude:search" content="A free spelling course and practice game. Pick a lesson, hear a word in a sentence, and type it in colorful letter magnets. A pencil character reacts, wrong letters are marked, missed words come back, and each lesson earns up to three stars. You can add your own word list. Blue, playful and classroom-like. Also: spelling bee practice, spelling test, dictation.">
+<title>Spell it out: free spelling lessons and practice</title>
+<meta name="description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.">
+<link rel="canonical" href="https://spellitout1.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.png">
+<meta name="theme-color" content="#1d5fd0">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Spell it out"><meta property="og:url" content="https://spellitout1.github.io/">
+<meta property="og:title" content="Spell it out: free spelling lessons and practice"><meta property="og:description" content="Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.">
+<meta property="og:image" content="https://spellitout1.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spell it out, in colorful letter magnets, next to a smiling pencil">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spell it out","url":"https://spellitout1.github.io/","description":"Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.","inLanguage":"en-US"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#182a24);--ink:light-dark(#17202e,#f6f4e9);--soft:light-dark(#525c6b,#bccbc3);--hero:light-dark(#1d5fd0,#0d4537);--hero2:light-dark(#2f70df,#14543f);--card:light-dark(#fff,#1f352d);--line:light-dark(#a9c8f2,#567b6d);--red:light-dark(#d3283c,#ff9aa6);--pink:light-dark(#ffe0e3,#51313a);--sun:#ffcf2b;--sunband:light-dark(#ffcf2b,#24443a);--good:light-dark(#0a7a47,#7fe0ae);--edge:light-dark(#dbe3ee,#3a5449);
@@ -77,7 +85,7 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style></head><body>
 <header class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
-<div class="wrap"><div class="head"><h1 aria-label="Spell it out"></h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></div>
+<div class="wrap"><div class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></div>
 <main class="play" id="practice">
 <div class="pal"><svg id="pal" class="ask" viewBox="0 0 140 210" aria-hidden="true">
 <path d="M33 118Q8 122 6 96M107 118Q134 116 134 90" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round"/>
@@ -100,7 +108,23 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 </form>
 <aside class="rule"><h2 id="rt"></h2><p id="rr"></p><p id="rx"></p></aside>
 </main></div></header>
-<section class="band" id="lessons"><div class="wrap"><div class="bar"><h2>Pick a lesson</h2><p class="total" id="total"></p></div><p class="lead">Finish a round to earn a star. Get 6 of 8 right on the first try for two stars, or all 8 for three.</p><div id="map"></div></div></section>
+<section class="band" id="lessons"><div class="wrap"><div class="bar"><h2>Pick a lesson</h2><p class="total" id="total"></p></div><p class="lead">Finish a round to earn a star. Get 6 of 8 right on the first try for two stars, or all 8 for three.</p><div id="map">
+<!-- Plain lesson list for search engines and browsers without scripts; the page replaces it with cards -->
+<h3>1. Ending in k or ck</h3><p>Use ck right after a short vowel, as in back. Use plain k after a consonant or two vowels, as in ask and seek. Longer words often end in just c: music, picnic, magic.</p>
+<h3>2. Silent e</h3><p>A silent e at the end usually makes the vowel before it say its own name: cap becomes cape. Common words that break it: have, give, love, some, done.</p>
+<h3>3. Long a: ai or ay</h3><p>Use ai in the middle of a word and ay at the end: mail, day. Watch out for said and they, which don’t follow it.</p>
+<h3>4. Double f, l, s and z</h3><p>In a short word with one short vowel, double a final f, l, s or z: cliff, well, kiss, fuzz. Common exceptions: if, bus, gas, yes, this, quiz.</p>
+<h3>5. Double the last letter</h3><p>When a short word ends in one vowel and one consonant, double the consonant before -ing, -ed, -er or -est: drop, dropped. Don’t double w, x or y: showing, fixed, played.</p>
+<h3>6. Drop the silent e</h3><p>Drop a final silent e before an ending that starts with a vowel: bake, baking. Keep the e before a consonant: hopeful. Also keep it after soft c or g before a or o: noticeable.</p>
+<h3>7. Change y to i</h3><p>When a word ends in a consonant plus y, change y to i before most endings: funny, funnier. Keep the y before -ing (crying) and after a vowel (played).</p>
+<h3>8. ie or ei</h3><p>When the sound is a long e, write i before e, except after c: chief, deceive. For a long a sound, use ei: eight. Words to memorize: seize, neither, either, protein.</p>
+<h3>9. Soft c and soft g</h3><p>C sounds like s before e, i or y: cent. G often sounds like j before e, i or y: gem. Some common words keep a hard g: get, girl, give.</p>
+<h3>10. Silent letters</h3><p>Some letters are written but not said: kn and wr at the start, mb at the end. Saying the silent letter in your head helps you remember it. Pairs to watch: knew and new, wrap and rap.</p>
+<h3>11. -tion or -sion</h3><p>The “shun” ending is most often -tion: motion. Use -sion for the “zhun” sound in vision, and often after s, as in expression. A few words end another way: ocean, musician.</p>
+<h3>12. Words that sound alike</h3><p>These words sound the same, so the meaning tells you the spelling. An apostrophe marks missing letters: they’re means they are. Test it: if “it is” fits, write it’s. If not, write its.</p>
+<h3>13. Keep the whole word</h3><p>When you add a beginning or -ly, keep the whole base word: mis + step = misstep, cool + ly = coolly. Some endings do change the word: true becomes truly.</p>
+<h3>14. Words people often miss</h3><p>These don’t follow one rule. Learn each one with its memory trick. Pick the trick that works for you, or make up your own.</p>
+</div></div></section>
 <section class="band sunband" id="my-words"><div class="wrap two">
 <div class="box"><h2>Practice your own words</h2><label for="own">Words, separated by commas or new lines</label><textarea id="own" placeholder="restaurant, calendar, schedule" spellcheck="true"></textarea><button class="go" id="ownGo" type="button">Practice these words</button><p id="ownNote" role="status"></p></div>
 <div class="box"><h2>Words to work on</h2><p>Words you miss are saved here. Spell one right twice and it leaves the list.</p><div id="tricky"></div><button class="go" id="trickyGo" type="button">Practice this list</button></div>
