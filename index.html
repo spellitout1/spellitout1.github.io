@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spell it out</title>
+<meta name="claude:search" content="A free spelling course and practice tool. Pick a lesson, read one spelling rule, hear a word in a sentence, type it, and see exactly which letters were wrong. Missed words come back, and you can add your own word list. Looks like a big yellow pencil over ruled handwriting paper. Also: spelling bee practice, spelling test, dictation.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1b3029);--ink:light-dark(#1d1d24,#f5f3e7);--soft:light-dark(#55555f,#c3cfc5);--rule:light-dark(#7fb2e5,#6d9d8d);--red:light-dark(#c8214f,#ff9db0);--pink:light-dark(#fbd3d8,#4a3037);--btn:light-dark(#1747a6,#ffd84a);--on:light-dark(#fff,#1d1d24);--ok:light-dark(#1747a6,#ffe27a);--tint:light-dark(#fff3bf,#26443a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:clamp(26px,4vw,36px);line-height:1.15}
+.pencil{display:grid;grid-template-columns:clamp(26px,7vw,90px) clamp(18px,4vw,50px) minmax(0,1fr) clamp(60px,16vw,190px);height:clamp(112px,16vw,150px);margin-top:16px;color:#1d1d24}
+.eraser{background:linear-gradient(#ffb3bd 0 30%,#f58a9b 30% 68%,#d96a7f 68%)}
+.metal{background:repeating-linear-gradient(90deg,#0000 0 7px,#0003 7px 10px),linear-gradient(#eef1f3 0 30%,#c3cacf 30% 68%,#939ca3 68%)}
+.body{background:linear-gradient(#ffe88a 0 30%,#ffd02e 30% 68%,#eeb200 68%);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(12px,3vw,40px)}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05}.body p{font-size:clamp(14px,2vw,17px);line-height:1.3;margin-top:4px}
+.pencil svg{width:100%;height:100%;display:block}
+.wrap{max-width:1240px;margin:auto;padding:0 max(16px,4vw)}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;padding-block:8px}nav a{color:inherit;padding:9px 0}
+.top{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);padding-block:8px 48px}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;justify-content:space-between}
+label{display:block;font-weight:700}
+select,textarea,.bar label{width:100%}.bar label{flex:1 1 240px}
+select,textarea{font:inherit;color:inherit;background:var(--bg);border:2px solid var(--ink);border-radius:6px;padding:9px 12px;min-height:46px}
+button{font:inherit;font-weight:700;min-height:46px;padding:8px 16px;border-radius:6px;border:2px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+button.go{background:var(--btn);color:var(--on);border-color:var(--btn)}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+#clue{font-size:clamp(20px,3vw,26px);line-height:1.4;margin:22px 0 16px}
+.lines{position:relative;height:clamp(96px,14vw,128px);margin:18px 0;border-top:2px solid var(--rule);border-bottom:3px solid var(--red)}
+.lines::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dashed var(--rule)}
+#answer{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;color:inherit;font:700 clamp(38px,8vw,72px)/1 Andika,"Trebuchet MS",sans-serif;padding:0 8px;border-radius:0}
+#answer::placeholder{color:var(--soft);opacity:.65;font-weight:400}
+#answer:focus{outline:0;background:color-mix(in srgb,var(--tint) 50%,transparent)}
+#out{min-height:84px;margin-top:16px}
+#out .big{margin-block:8px;font-size:clamp(28px,5vw,40px);font-weight:700;line-height:1.7;overflow-wrap:anywhere}
+#out mark{line-height:1;padding-block:0;background-clip:content-box;background:var(--pink);color:var(--red);text-decoration:underline;text-underline-offset:6px}
+#out del{color:var(--red)}
+.good{color:var(--ok);font-weight:700}
+.rule{background:var(--tint);padding:clamp(18px,2.5vw,30px);align-self:start}
+.rule h2{font-size:26px;margin-bottom:10px}.rule p+p{margin-top:12px}
+.list{list-style:none;margin:0;padding:0}
+section.wide{padding-block:clamp(32px,5vw,60px)}
+.yellow{background:light-dark(#ffd02e,#26443a)}
+.yellow .wrap>p,.intro{max-width:66ch;margin:8px 0 22px}
+#lessons-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0 32px}
+#lessons-list button{width:100%;height:100%;text-align:left;background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:12px 0;font-weight:400}
+#lessons-list b{display:block;font-size:19px}#lessons-list small{font-size:15px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,5vw,72px)}
+.two h2{margin-bottom:10px}.two .row{margin-top:12px}textarea{margin-top:6px;min-height:150px;resize:vertical}
+#tricky{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:20px;margin:12px 0}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;padding:0;margin:20px 0 0;list-style:none}
+.steps b{display:block;font-size:26px;border-bottom:3px solid var(--red);margin-bottom:8px}
+.pinkband{background:var(--pink)}
+footer{padding-block:24px;font-size:15px}
+#note{color:var(--red)}
+@media(max-width:820px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.top,.two{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="pencil"><div class="eraser"></div><div class="metal"></div>
+<div class="body"><h1>Spell it out</h1><p>Free spelling lessons for any age</p></div>
+<svg viewBox="0 0 190 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L190 75 0 150z" fill="#f3cf9d"/><path d="M0 102L190 75 0 150z" fill="#d5a66c"/><path d="M0 0L42 17Q22 32 34 45 14 72 34 102 20 122 42 133L0 150z" fill="#ffd02e"/><path d="M0 102H34Q20 122 42 133L0 150z" fill="#eeb200"/><path d="M0 0L42 17Q22 32 34 45H0z" fill="#ffe88a"/><path d="M142 56L190 75 142 94Q150 75 142 56z" fill="#33333b"/></svg></header>
+<nav class="wrap" aria-label="Sections"><a href="#practice">Practice</a><a href="#lessons">All lessons</a><a href="#my-words">My words</a><a href="#method">How to learn a word</a></nav>
+<main>
+<div class="wrap top" id="practice">
+<div>
+<div class="bar"><label for="pick">Lesson<select id="pick"></select></label><span id="count"></span></div>
+<form id="form" autocomplete="off">
+<p id="clue"></p>
+<div class="row"><button type="button" id="hear">Hear the word</button><button type="button" id="slow">Hear it slowly</button><button type="button" id="sent">Hear the sentence</button><button type="button" id="peek">Show the word</button></div>
+<p id="note" role="status"></p>
+<div class="lines"><input id="answer" aria-label="Type the word" placeholder="Type it here" autocapitalize="none" autocorrect="off" autocomplete="off" spellcheck="false"></div>
+<button class="go" id="go">Check</button>
+<div id="out" aria-live="polite"></div>
+</form></div>
+<aside class="rule"><h2 id="rt"></h2><p id="rr"></p><p id="rx"></p><p id="rw"></p></aside>
+</div>
+<section class="wide yellow" id="lessons"><div class="wrap"><h2>All lessons</h2><p>They go from easier to harder, but you can start anywhere. Each one teaches one pattern with eight words.</p><ul class="list" id="lessons-list"></ul></div></section>
+<section class="wide" id="my-words"><div class="wrap two">
+<div><h2>Practice your own words</h2><label for="own">Words, separated by commas or new lines</label><textarea id="own" placeholder="restaurant, calendar, schedule" spellcheck="true"></textarea><div class="row"><button class="go" id="ownGo" type="button">Practice these words</button></div><p id="ownNote" role="status"></p></div>
+<div><h2>Words to work on</h2><p>Words you miss are saved here. A word leaves the list after you spell it right twice.</p><div id="tricky"></div><div class="row"><button class="go" id="trickyGo" type="button">Practice this list</button></div></div>
+</div></section>
+<section class="wide pinkband" id="method"><div class="wrap"><h2>How to learn a word that won’t stick</h2><ol class="steps">
+<li><b>Look</b>Read the word and find the part that trips you up.</li><li><b>Say</b>Say it out loud in pieces, the way it’s spelled: Wed-nes-day.</li><li><b>Cover</b>Hide it and picture the letters.</li><li><b>Write</b>Write the whole word from memory.</li><li><b>Check</b>Compare letter by letter, then try again tomorrow.</li></ol></div></section>
+</main>
+<footer class="wrap">Your progress is saved only in this browser. American spellings are used.</footer>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// Each lesson: title, rule, exceptions, then words as "word|sentence with _|memory tip"
+const L=[
+['Ending in k or ck','Use ck right after a short vowel, as in back. Use plain k after a consonant or two vowels, as in ask and seek.','Longer words often end in just c: music, picnic, magic.',['truck|The _ carried boxes to the store.','black|She wore a _ coat.','clock|The _ on the wall says noon.','stick|The dog ran after the _.','milk|I put _ in my cereal.','desk|My keys are on the _.','week|There are seven days in a _.','book|I am reading a good _.']],
+['Silent e','A silent e at the end usually makes the vowel before it say its own name: cap becomes cape.','Common words that break it: have, give, love, some, done.',['hope|I _ you feel better soon.','cake|We ate birthday _.','time|What _ is it?','cute|The puppy is very _.','smile|Her joke made me _.','plane|The _ landed early.','those|Please hand me _ shoes over there.','white|Snow is _.|Remember the h after w: wh-ite.']],
+['Long a: ai or ay','Use ai in the middle of a word and ay at the end: mail, day.','Watch out for said and they, which don’t follow it.',['rain|Take an umbrella in case of _.','train|The _ leaves the station at six.','wait|Please _ here for me.','paint|We will _ the fence blue.','play|The kids want to _ outside.','today|I have no work _.','stay|Can you _ for dinner?','away|The bird flew _.']],
+['Double f, l, s and z','In a short word with one short vowel, double a final f, l, s or z: cliff, well, kiss, fuzz.','Common exceptions: if, bus, gas, yes, this, quiz.',['off|Turn _ the light.|Two f’s for off. One f says “of.”','bell|The school _ rang.','grass|The _ needs to be cut.','miss|I _ my old friends.','hill|We walked up the steep _.','staff|The hotel _ was friendly.','buzz|I heard a bee _.','spell|Can you _ your last name?']],
+['Double the last letter','When a short word ends in one vowel and one consonant, double the consonant before -ing, -ed, -er or -est: drop, dropped.','Don’t double w, x or y: showing, fixed, played.',['running|She is _ in the race.','stopped|The car _ at the red light.','hopping|The rabbit is _ across the yard.|Hop gives hopping. Hope gives hoping.','biggest|That is the _ dog I have ever seen.','planned|We _ the trip for months.','swimming|They go _ at the pool.','shopping|I went grocery _.','sitting|He is _ in the front row.']],
+['Drop the silent e','Drop a final silent e before an ending that starts with a vowel: bake, baking.','Keep the e before a consonant: hopeful. Also keep it after soft c or g before a or o: noticeable.',['making|I am _ soup for lunch.','hoping|We are _ for good weather.','writing|She is _ a letter.|Write has one t, and so does writing.','coming|Are you _ with us?|One m: come, coming.','using|Who is _ the computer?','taking|He is _ the bus.','driving|My sister is _ us home.','famous|The singer is _ around the world.|It comes from fame.']],
+['Change y to i','When a word ends in a consonant plus y, change y to i before most endings: funny, funnier.','Keep the y before -ing (crying) and after a vowel (played).',['happier|I feel _ than I did yesterday.','cried|The baby _ all night.','babies|Both _ are asleep.','studied|I _ for the test.','easily|She won the game _.|Easy, then easi + ly.','families|Three _ live on this street.','carried|He _ the bags upstairs.','cities|I have visited many big _.']],
+['ie or ei','When the sound is a long e, write i before e, except after c: chief, deceive. For a long a sound, use ei: eight.','Words to memorize: seize, neither, either, protein.',['believe|I _ you are telling the truth.|There is a lie in believe.','piece|May I have a _ of pie?|You can have a pie-ce of pie.','field|The team ran onto the _.','friend|My best _ lives next door.|A friend stays to the end: fri-end.','receive|Did you _ my message?','ceiling|The fan hangs from the _.','weird|I heard a _ noise.|Weird is weird: it breaks the rule.','neighbor|Our _ has a loud dog.']],
+['Soft c and soft g','C sounds like s before e, i or y: cent. G often sounds like j before e, i or y: gem.','Some common words keep a hard g: get, girl, give.',['city|New York is a big _.','center|Put the flowers in the _ of the table.','face|Wash your _ before bed.','giant|A _ tree fell in the storm.','page|Turn to the next _.','bridge|We drove over the _.|Short vowel before the j sound: use dge.','change|Do you have _ for a dollar?','science|We did an experiment in _ class.|Say it as sci-ence.']],
+['Silent letters','Some letters are written but not said: kn and wr at the start, mb at the end. Saying the silent letter in your head helps you remember it.','Pairs to watch: knew and new, wrap and rap.',['know|I _ the answer.','knife|Cut the bread with a _.','write|Please _ your name here.','wrong|I took the _ turn.','climb|They like to _ mountains.','listen|_ to this song.|Silent and listen use the same letters.','island|The _ is surrounded by water.|An island is land: is-land.','Wednesday|The meeting is on _, the day after Tuesday.|Say Wed-nes-day.']],
+['-tion or -sion','The “shun” ending is most often -tion: motion. Use -sion for the “zhun” sound in vision, and often after s, as in expression.','A few words end another way: ocean, musician.',['nation|The whole _ watched the game.','question|May I ask a _?','action|It is time to take _.','attention|Please pay _.|Double t near the start: at-ten-tion.','station|The bus _ is downtown.','decision|She made a hard _.|One c, one s: de-ci-sion.','discussion|We had a long _ about it.|It comes from discuss.','television|We watched the news on _.|It has vision in it.']],
+['Words that sound alike','These words sound the same, so the meaning tells you the spelling. An apostrophe marks missing letters: they’re means they are.','Test it: if “it is” fits, write it’s. If not, write its.',['their|The kids forgot _ lunches.|Their shows who owns it.','there|Put the box over _.|There has here inside it.',"they're|I think _ going to be late.|They are = they’re.",'your|Is this _ jacket?|Your shows it belongs to you.',"you're|Let me know when _ ready.|You are = you’re.",'its|The dog wagged _ tail.|Its shows who owns it, like his and hers.',"it's|I think _ going to rain.|It is = it’s.",'too|This soup is _ hot.|Too much has an extra o.']],
+['Keep the whole word','When you add a beginning or -ly, keep the whole base word: mis + step = misstep, cool + ly = coolly.','Some endings do change the word: true becomes truly.',['misspell|Many people _ this word.|mis + spell','unnecessary|That extra step is _.|un + necessary','disappear|The magician made the coin _.|dis + appear','really|I _ like this song.|real + ly','finally|We _ got home.|final + ly','disagree|We _ about the movie.|dis + agree','usually|I _ wake up at seven.|usual + ly','dissatisfied|The customer was _.|dis + satisfied']],
+['Words people often miss','These don’t follow one rule. Learn each one with its memory trick.','Pick the trick that works for you, or make up your own.',['definitely|I will _ be at the party.|It has finite inside: de-finite-ly.','separate|Keep the clean and dirty clothes _.|There is a rat in separate.','necessary|Sleep is _ for good health.|One collar, two sleeves: one c, two s’s.','tomorrow|The store opens again _.|tom-or-row: one m, two r’s.','beautiful|What a _ sunset!|Big elephants are ugly: b-e-a-u.','because|I stayed home _ I was sick.|be + cause','different|My answer was _ from yours.|differ + ent','beginning|I missed the _ of the movie.|begin + n + ing']]
+];
+const info={};L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
+const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0};
+try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
+let S; // current round: src, q (queue), i, phase, first (results of first tries), seen, peeked
+const words=src=>src==='own'?ownWords():src==='tricky'?Object.keys(P.tricky):L[src][3];
+const ownWords=()=>[...new Set($('own').value.split(/[\n,;]+/).map(w=>w.trim().replace(/[’‘]/g,"'")).filter(w=>/^[\p{L}][\p{L}\p{M}' -]{0,39}$/u.test(w)))];
+const norm=s=>s.trim().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').toLowerCase();
+const W=()=>S.q[S.i],clue=w=>info[w]?.c;
+
+const synth=window.speechSynthesis,noVoice='No voice is available in this browser. Use “Show the word,” then spell it from memory.';
+function say(t,rate=.9){
+  if(!synth||!window.SpeechSynthesisUtterance){$('note').textContent=noVoice;return}
+  try{synth.cancel();const u=new SpeechSynthesisUtterance(t),v=synth.getVoices();
+  u.lang='en-US';u.rate=rate;const e=v.find(x=>/^en[-_]US/i.test(x.lang)&&x.default)||v.find(x=>/^en[-_]US/i.test(x.lang));if(e)u.voice=e;
+  let on=0;u.onstart=()=>{on=1;$('note').textContent=''};u.onerror=x=>{if(!/interrupted|canceled/.test(x.error)){on=1;$('note').textContent=noVoice}};
+  say.u=u;synth.speak(u);clearTimeout(say.t);say.t=setTimeout(()=>{if(!on)$('note').textContent=noVoice},3500)}catch{$('note').textContent=noVoice}}
+const saySentence=()=>say(clue(W())?clue(W()).replace('_',W()):W());
+
+// Marks letters that differ, using the longest run of letters the two spellings share
+function diff(a,b){const x=[...a],y=[...b],lo=s=>s.toLowerCase(),m=x.map(()=>0),n=y.map(()=>0),T=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
+  for(let i=x.length;i--;)for(let j=y.length;j--;)T[i][j]=lo(x[i])===lo(y[j])?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
+  for(let i=0,j=0;i<x.length&&j<y.length;)lo(x[i])===lo(y[j])?(m[i++]=1,n[j++]=1):T[i+1][j]>=T[i][j+1]?i++:j++;
+  return[x.map((c,i)=>m[i]?esc(c):`<del>${esc(c)}</del>`).join(''),y.map((c,i)=>n[i]?esc(c):`<mark>${esc(c)}</mark>`).join('')]}
+
+function start(src){const q=[...words(src)];if(!q.length)return;
+  for(let i=q.length;i--;){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}
+  S={src,q,n:q.length,i:0,phase:'ask',first:{},peeked:0,html:''};if(typeof src==='number'){P.l=src;save()}
+  $('answer').value='';$('note').textContent='';draw()}
+function draw(){
+  const {src,phase}=S,l=L[src],w=W(),done=phase==='done';
+  $('pick').innerHTML=L.map((x,i)=>`<option value="${i}">${i+1}. ${x[0]}</option>`).join('')+(src==='own'?'<option value="own">My own words</option>':'')+(src==='tricky'?'<option value="tricky">Words to work on</option>':'');
+  $('pick').value=src;
+  $('count').textContent=done?'Round finished':`Word ${S.i+1} of ${S.q.length}`;
+  $('rt').textContent=l?l[0]:src==='own'?'My own words':'Words to work on';
+  $('rr').textContent=l?l[1]:'Listen to the word, or show it for a moment, then spell it from memory.';
+  $('rx').textContent=l?l[2]:'Missed words come back before the round ends.';
+  $('rw').textContent=done||!l?'':'Words you miss, or ask to see, come back at the end of the round.';
+  if(done)$('clue').textContent='Nice work. You finished the round.';
+  else{const show=phase!=='ask',c=clue(w);$('clue').innerHTML=c?esc(c).replace('_',show?`<b>${esc(w)}</b>`:'<span aria-label="blank">_______</span>'):show?`<b>${esc(w)}</b>`:'Listen, then spell the word.'}
+  for(const b of['hear','slow','sent','peek'])$(b).hidden=done;
+  $('sent').hidden=done||!clue(w);$('peek').disabled=phase!=='ask';
+  $('answer').parentNode.hidden=done;$('answer').readOnly=phase==='right';
+  $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See results'):typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
+  $('out').innerHTML=S.html;
+  $('lessons-list').innerHTML=L.map((x,i)=>`<li><button type="button" data-l="${i}"><b>${i+1}. ${x[0]}</b><small>${P.best[i]!=null?`Best: ${P.best[i]} of 8 on the first try`:x[3].slice(0,3).join(', ')}</small></button></li>`).join('');
+  const t=Object.keys(P.tricky);$('tricky').innerHTML=t.length?t.map(x=>`<span>${esc(x)}</span>`).join(''):'<span>No missed words yet.</span>';$('trickyGo').disabled=!t.length}
+function result(ok){const w=W();
+  if(!(w in S.first))S.first[w]=ok;
+  if(ok){if(w in P.tricky&&--P.tricky[w]<1)delete P.tricky[w]}
+  else{P.tricky[w]=2;if(!S.q.slice(S.i+1).includes(w))S.q.push(w)}save()}
+$('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
+  if(S.phase==='done'){const n=typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
+  if(S.phase==='right'){
+    if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.peeked=0;a.value='';draw();a.focus();saySentence()}
+    else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);save();
+      const m=Object.keys(S.first).filter(x=>!S.first[x]);S.phase='done';S.html=`<p class="big">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>');draw()}
+    return}
+  if(!a.value.trim()){a.focus();return}
+  const ok=norm(a.value)===norm(w),tip=info[w]?.t?`<p>${esc(info[w].t)}</p>`:'';
+  if(S.phase==='copy'){if(ok){S.phase='right';S.html='<p class="good">That’s it. You’ll see this word again before the round ends.</p>'+tip}
+    else S.html=`<p>Not quite. Copy it one letter at a time:</p><p class="big">${diff(a.value.trim(),w)[1]}</p>`+tip}
+  else if(ok){result(!S.peeked);S.phase='right';S.html=`<p class="good">${S.peeked?'Right. It will come back so you can try it without looking.':'Correct!'}</p>`+tip}
+  else{result(false);const[x,y]=diff(a.value.trim(),w);S.phase='copy';S.html=`<p>You wrote <b>${x}</b>. The correct spelling is:</p><p class="big">${y}</p>${tip}<p>Now type it correctly above.</p>`;a.value=''}
+  draw();if(S.phase==='right')$('go').focus();else a.focus()};
+$('hear').onclick=()=>{say(W());$('answer').focus()};$('slow').onclick=()=>{say(W(),.45);$('answer').focus()};$('sent').onclick=()=>{saySentence();$('answer').focus()};
+$('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p><p class="big">${esc(w)}</p>`;$('answer').focus();setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
+const jump=()=>{$('practice').scrollIntoView();$('answer').focus({preventScroll:true});saySentence()};
+$('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySentence()};
+$('lessons-list').onclick=e=>{const b=e.target.closest('button');if(b){start(+b.dataset.l);jump()}};
+$('own').value=P.own;$('own').oninput=()=>{P.own=$('own').value;save()};
+$('ownGo').onclick=()=>{if(!ownWords().length){$('ownNote').textContent='Type at least one word first.';return}$('ownNote').textContent='';start('own');jump()};
+$('trickyGo').onclick=()=>{start('tricky');jump()};
+const hot=window.claude?.hot,boot=d=>{if(d?.S?.q){S=d.S;$('own').value=d.own;$('answer').value=d.a;draw()}else start(L[P.l]?P.l:0)};
+hot?.snapshot?.(()=>({S,a:$('answer').value,own:$('own').value}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}</script></body></html>
