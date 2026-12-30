@@ -12,12 +12,13 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spell it out","url":"https://spellitout1.github.io/","description":"Learn to spell for free. Hear a word, type it, and see which letters you missed. 14 short lessons on spelling rules, plus practice with your own word list. No sign-up.","inLanguage":"en-US"}</script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#182a24);--ink:light-dark(#17202e,#f6f4e9);--soft:light-dark(#525c6b,#bccbc3);--hero:light-dark(#1d5fd0,#0d4537);--hero2:light-dark(#2f70df,#14543f);--card:light-dark(#fff,#1f352d);--line:light-dark(#a9c8f2,#567b6d);--red:light-dark(#d3283c,#ff9aa6);--pink:light-dark(#ffe0e3,#51313a);--sun:#ffcf2b;--sunband:light-dark(#ffcf2b,#24443a);--good:light-dark(#0a7a47,#7fe0ae);--edge:light-dark(#dbe3ee,#3a5449);
+:root{color-scheme:light;--bg:#fff;--ink:#17202e;--soft:#525c6b;--hero:#1d5fd0;--hero2:#2f70df;--card:#fff;--line:#a9c8f2;--red:#d3283c;--pink:#ffe0e3;--sun:#ffcf2b;--sunband:#ffcf2b;--good:#0a7a47;--edge:#dbe3ee;--hear:#1d5fd0;--hearink:#fff;--focus:#fff9e0;
 --m0:#d92d3f;--m1:#1c5fd6;--m2:#0a7f4b;--m3:#c94a08;--m4:#7a3cc2}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#182a24;--ink:#f6f4e9;--soft:#bccbc3;--hero:#0d4537;--hero2:#14543f;--card:#1f352d;--line:#567b6d;--red:#ff9aa6;--pink:#51313a;--sunband:#24443a;--good:#7fe0ae;--edge:#3a5449;--hear:#f6f4e9;--hearink:#17202e;--focus:#29453b}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#182a24;--ink:#f6f4e9;--soft:#bccbc3;--hero:#0d4537;--hero2:#14543f;--card:#1f352d;--line:#567b6d;--red:#ff9aa6;--pink:#51313a;--sunband:#24443a;--good:#7fe0ae;--edge:#3a5449;--hear:#f6f4e9;--hearink:#17202e;--focus:#29453b}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Andika,"Trebuchet MS",Verdana,sans-serif;overflow-x:hidden;overflow-x:clip;overflow-wrap:anywhere}
 h1,h2,h3,p{margin:0}h1,h2,h3,button,.num{font-family:Fredoka,Andika,"Trebuchet MS",sans-serif}
 h2{font-size:clamp(28px,4.4vw,42px);line-height:1.1;font-weight:700}h3{font-size:22px;font-weight:600}
 .wrap{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
@@ -46,14 +47,14 @@ button{font-size:17px;font-weight:600;min-height:46px;padding:8px 18px;border-ra
 button:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}
 button.go{background:var(--sun);border-color:var(--sun);color:#17202e;box-shadow:0 4px 0 #b98a00}button.go:active{translate:0 3px;box-shadow:0 1px 0 #b98a00}
 #go{font-size:21px;min-height:56px;border-radius:28px;width:100%}
-#hear{background:light-dark(#1d5fd0,#f6f4e9);color:light-dark(#fff,#17202e);border-color:#0000;display:inline-flex;align-items:center;gap:10px}#hear svg{width:24px;height:24px}
+#hear{background:var(--hear);color:var(--hearink);border-color:#0000;display:inline-flex;align-items:center;gap:10px}#hear svg{width:24px;height:24px}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}.hero nav :focus-visible{outline-color:var(--sun)}
 .row{display:flex;flex-wrap:wrap;gap:10px}
 #clue{font-size:clamp(21px,3vw,28px);line-height:1.35;margin:18px 0 14px}
 .lines{position:relative;min-height:clamp(96px,13vw,122px);margin:18px 0;border-top:2px solid var(--line);border-bottom:3px solid var(--red);cursor:text;display:flex;align-items:center;padding:12px 6px}
 .lines::before{content:"";position:absolute;inset:50% 0 auto;border-top:2px dashed var(--line)}
 .lines:has(.hint)::before{display:none}
-.lines:focus-within{background:light-dark(#fff9e0,#29453b)}
+.lines:focus-within{background:var(--focus)}
 .tiles{position:relative;display:flex;flex-wrap:wrap;gap:.1em;font-size:clamp(28px,6.2vw,52px);line-height:1}
 .tile{min-width:1.02em;padding:0 .14em;height:1.36em}.tile.ok{background:var(--m2)}.tile.bad{background:var(--m0);text-decoration:line-through;text-decoration-thickness:.07em}.tile.fix{background:var(--sun);color:#17202e}.gap{width:.5em}
 #typed .tile:last-of-type{animation:drop .16s}@keyframes drop{from{translate:0 -10px;scale:1.12}}
@@ -84,9 +85,9 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 @media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pat{height:70px;font-size:32px}.map .txt{padding:10px 12px}.map b{font-size:17px}.hero nav{gap:0 16px;font-size:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style></head><body>
-<header class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
-<div class="wrap"><div class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></div>
-<main class="play" id="practice">
+<main><div class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
+<div class="wrap"><header class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></header>
+<div class="play" id="practice">
 <div class="pal"><svg id="pal" class="ask" viewBox="0 0 140 210" aria-hidden="true">
 <path d="M33 118Q8 122 6 96M107 118Q134 116 134 90" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round"/>
 <path d="M54 196v10h-12M86 196v10h12" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
@@ -107,7 +108,7 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 <button class="go" id="go">Check</button>
 </form>
 <aside class="rule"><h2 id="rt"></h2><p id="rr"></p><p id="rx"></p></aside>
-</main></div></header>
+</div></div></div>
 <section class="band" id="lessons"><div class="wrap"><div class="bar"><h2>Pick a lesson</h2><p class="total" id="total"></p></div><p class="lead">Finish a round to earn a star. Get 6 of 8 right on the first try for two stars, or all 8 for three.</p><div id="map">
 <!-- Plain lesson list for search engines and browsers without scripts; the page replaces it with cards -->
 <h3>1. Ending in k or ck</h3><p>Use ck right after a short vowel, as in back. Use plain k after a consonant or two vowels, as in ask and seek. Longer words often end in just c: music, picnic, magic.</p>
@@ -131,6 +132,7 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 </div></section>
 <section class="band" id="method"><div class="wrap"><h2>How to learn a word that won’t stick</h2><ol class="steps">
 <li><span class="tile m0" aria-hidden="true">1</span><b>Look</b>Read the word and find the part that trips you up.</li><li><span class="tile m1" aria-hidden="true">2</span><b>Say</b>Say it in pieces, the way it’s spelled: Wed-nes-day.</li><li><span class="tile m2" aria-hidden="true">3</span><b>Cover</b>Hide it and picture the letters.</li><li><span class="tile m3" aria-hidden="true">4</span><b>Write</b>Write the whole word from memory.</li><li><span class="tile m4" aria-hidden="true">5</span><b>Check</b>Compare letter by letter, then try again tomorrow.</li></ol></div></section>
+</main>
 <footer><div class="wrap">Your progress is saved only in this browser. American spellings are used.</div></footer>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -154,14 +156,17 @@ const L=[
 // Big pattern shown on each lesson card, and how the cards are grouped: heading, first lesson, end
 const PAT=['ck','a_e','ai','ff','nn','e+ing','y→i','ie','ce','kn','tion','their','mis+','?!'],G=[['Start here',0,4],['Adding endings',4,7],['Tricky patterns',7,11],['Level up',11,14]];
 const YES=['Yes! Nailed it.','That’s right!','Perfect spelling.','You got it!'],pickOne=a=>a[Math.random()*a.length|0];
-const info={};L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
+const info=Object.create(null);L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
 const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0};
 try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}
+for(const k of['best','tricky'])if(!P[k]||typeof P[k]!=='object')P[k]={};if(typeof P.own!=='string')P.own='';
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch{}};
 let S; // current round: src, q (queue), i, phase, first (results of first tries), seen, peeked
 const words=src=>src==='own'?ownWords():src==='tricky'?Object.keys(P.tricky):L[src][3];
-const ownWords=()=>[...new Set($('own').value.split(/[\n,;]+/).map(w=>w.trim().replace(/[’‘]/g,"'")).filter(w=>/^[\p{L}][\p{L}\p{M}' -]{0,39}$/u.test(w)))];
-const norm=s=>s.trim().replace(/[’‘`]/g,"'").replace(/\s+/g,' ').toLowerCase();
+const clean=s=>s.normalize('NFC').trim().replace(/[’‘`]/g,"'").replace(/\s+/g,' ');
+const WORD=/^[\p{L}][\p{L}\p{M}' -]{0,39}$/u,ownRaw=()=>$('own').value.split(/[\n,;]+/).map(clean).filter(Boolean);
+const ownWords=()=>[...new Map(ownRaw().filter(w=>WORD.test(w)).map(w=>[w.toLowerCase(),w])).values()];
+const norm=s=>clean(s).toLowerCase(),has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
 const W=()=>S.q[S.i],clue=w=>info[w]?.c;
 
 const synth=window.speechSynthesis,noVoice='No voice is available in this browser. Use “Show the word,” then spell it from memory.';
@@ -203,7 +208,7 @@ function draw(){
   $('rx').textContent=l?l[2]:'Missed words come back before the round ends.';
   $('msg').textContent=S.msg;$('pal').setAttribute('class',S.mood);
   $('note').hidden=done;if(done)$('clue').textContent='';
-  else{const show=phase!=='ask',c=clue(w);$('clue').innerHTML=c?esc(c).replace('_',show?`<b>${esc(w)}</b>`:'<span aria-label="blank">_______</span>'):show?`<b>${esc(w)}</b>`:'Listen, then spell the word.'}
+  else{const show=phase!=='ask',c=clue(w);$('clue').innerHTML=c?esc(c).replace('_',show?`<b>${esc(c[0]==='_'?w[0].toUpperCase()+w.slice(1):w)}</b>`:'<span aria-label="blank">_______</span>'):show?`<b>${esc(w)}</b>`:'Listen, then spell the word.'}
   for(const b of['hear','slow','peek'])$(b).hidden=done;
   $('sent').hidden=done||!clue(w);$('peek').disabled=phase!=='ask';
   $('answer').parentNode.hidden=done;$('answer').readOnly=phase==='right';type();
@@ -213,8 +218,8 @@ function draw(){
   $('map').innerHTML=G.map(([h,a,b])=>`<h3 class="group">${h}</h3><ul class="map">${L.slice(a,b).map((x,k)=>{const i=a+k;return`<li><button type="button" data-l="${i}" class="${i===src?'now':''}"><span class="pat m${i%6}" aria-hidden="true">${PAT[i]}</span><span class="txt"><b>${i+1}. ${x[0]}</b>${stars(got(P.best[i]))}</span></button></li>`}).join('')}</ul>`).join('');
   const t=Object.keys(P.tricky);$('tricky').innerHTML=t.length?t.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>No missed words yet.</span>';$('trickyGo').disabled=!t.length}
 function result(ok){const w=W();S.log[S.i]=ok;S.run=ok?S.run+1:0;
-  if(!(w in S.first))S.first[w]=ok;
-  if(ok){if(w in P.tricky&&--P.tricky[w]<1)delete P.tricky[w]}
+  if(!has(S.first,w))S.first[w]=ok;
+  if(ok){if(has(P.tricky,w)&&--P.tricky[w]<1)delete P.tricky[w]}
   else{P.tricky[w]=2;if(!S.q.slice(S.i+1).includes(w))S.q.push(w)}save()}
 $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
   if(S.phase==='done'){const n=typeof S.src==='number'&&S.src+1<L.length?S.src+1:S.src;start(words(n).length?n:P.l);a.focus();saySentence();return}
@@ -225,20 +230,22 @@ $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
       S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+'<br>';party();draw()}
     return}
   if(!a.value.trim()){a.focus();return}
-  const ok=norm(a.value)===norm(w),tip=info[w]?.t?`<p>${esc(info[w].t)}</p>`:'';
+  const ok=norm(a.value)===norm(w),tip=(info[w]?.t?`<p>${esc(info[w].t)}</p>`:'')+(ok&&/^\p{Lu}/u.test(w)&&!/^\p{Lu}/u.test(clean(a.value))?`<p>Remember the capital letter: <b>${esc(w)}</b>.</p>`:'');
   if(S.phase==='copy'){if(ok){S.phase='right';S.mood='yes';S.msg='That’s it! You’ll see this word again soon.';S.html=tip}
-    else{const n=diff(a.value.trim(),w)[1];S.mood='no';S.msg='Not quite. Copy it one letter at a time.';S.html=line(w,i=>n[i]?'ok':'fix')+tip}}
+    else{const n=diff(clean(a.value),w)[1];S.mood='no';S.msg='Not quite. Copy it one letter at a time.';S.html=line(w,i=>n[i]?'ok':'fix')+tip}}
   else if(ok){result(!S.peeked);S.phase='right';S.mood='yes';S.msg=S.peeked?'Right! It will come back so you can try without looking.':S.run>2?`${S.run} in a row!`:pickOne(YES);S.html=tip}
-  else{result(false);const v=a.value.trim(),[m,n]=diff(v,w);S.phase='copy';S.mood='no';S.msg='Close! Look at the yellow letters, then type the word again.';
+  else{result(false);const v=clean(a.value),[m,n]=diff(v,w);S.phase='copy';S.mood='no';S.msg='Close! Look at the yellow letters, then type the word again.';
     S.html=`<p>You wrote:</p>${line(v,i=>m[i]?'ok':'bad')}<p>Correct spelling:</p>${line(w,i=>n[i]?'ok':'fix')}${tip}`;a.value=''}
   draw();if(S.phase==='right')$('go').focus();else a.focus()};
+// Holding Enter down must not skip past the feedback
+$('form').onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
 $('hear').onclick=()=>{say(W());$('answer').focus()};$('slow').onclick=()=>{say(W(),.45);$('answer').focus()};$('sent').onclick=()=>{saySentence();$('answer').focus()};
-$('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p>`+line(w,()=>'ok');$('answer').focus();setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
+$('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p>`+line(w,()=>'ok');$('answer').focus();clearTimeout(say.p);say.p=setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
 const jump=()=>{$('practice').scrollIntoView();$('answer').focus({preventScroll:true});saySentence()};
 $('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySentence()};
 $('map').onclick=e=>{const b=e.target.closest('button');if(b){start(+b.dataset.l);jump()}};
 $('own').value=P.own;$('own').oninput=()=>{P.own=$('own').value;save()};
-$('ownGo').onclick=()=>{if(!ownWords().length){$('ownNote').textContent='Type at least one word first.';return}$('ownNote').textContent='';start('own');jump()};
+$('ownGo').onclick=()=>{if(!ownWords().length){$('ownNote').textContent=ownRaw().length?'Use letters only, with no numbers or symbols.':'Type at least one word first.';return}const bad=ownRaw().filter(w=>!WORD.test(w));$('ownNote').textContent=bad.length?`Skipped: ${bad.join(', ')}. Words can only have letters.`:'';start('own');jump()};
 $('trickyGo').onclick=()=>{start('tricky');jump()};
 $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addEventListener(e,type);
 $('answer').onclick=e=>{const n=e.target.value.length;e.target.setSelectionRange(n,n);type()};
