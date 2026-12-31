@@ -366,13 +366,25 @@ const norm=s=>clean(s).toLowerCase(),has=(o,k)=>Object.prototype.hasOwnProperty.
 const W=()=>S.q[S.i],clue=w=>info[w]?.c;
 
 const synth=window.speechSynthesis,noVoice='No voice is available in this browser. Use “Show the word,” then spell it from memory.';
-function say(t,rate=.9){
+// Most natural device voices first. They read people's own words, and stand in when a clip does not load
+const NICE=[/natural/i,/premium/i,/enhanced/i,/siri/i,/^google us/i,/^(ava|zoe|allison|samantha)\b/i];
+// Recorded clips: audio/word, audio/slow and audio/sentence, one mp3 per lesson or daily word. Raise CLIPS after replacing any clip
+const CLIPS=1,player=new Audio(),clip=(kind,w)=>`audio/${kind}/${w.toLowerCase().replace(/[^a-z]+/g,'-')}.mp3?v=${CLIPS}`;
+const hush=()=>{player.pause();synth?.cancel()};
+function speak(kind,w){const c=clue(w),spare=()=>kind==='sentence'&&c?say(c.replace('_',w)):say(w,kind==='slow'?.45:.9);
+  if(!c)return spare();
+  hush();clearTimeout(say.t);$('note').textContent='';const n=speak.n=(speak.n||0)+1;let done=0;
+  const fail=e=>{if(done||n!==speak.n||e?.name==='AbortError')return;done=1;spare()};
+  player.onerror=fail;player.onplaying=()=>done=1;player.src=clip(kind,w);player.play().catch(fail);setTimeout(fail,4000)}
+// Fetch clips just ahead of time so they start at once
+const ready=new Set,fetchClip=(kind,w)=>{const u=w&&clue(w)&&clip(kind,w);if(u&&!ready.has(u)&&/^http/.test(location.protocol)){ready.add(u);fetch(u).catch(()=>{})}};
+function say(t,rate=.9){speak.n=(speak.n||0)+1;
   if(!synth||!window.SpeechSynthesisUtterance){$('note').textContent=noVoice;return}
-  try{synth.cancel();const u=new SpeechSynthesisUtterance(t),v=synth.getVoices();
-  u.lang='en-US';u.rate=rate;const e=v.find(x=>/^en[-_]US/i.test(x.lang)&&x.default)||v.find(x=>/^en[-_]US/i.test(x.lang));if(e)u.voice=e;
+  try{hush();const u=new SpeechSynthesisUtterance(t),v=synth.getVoices().filter(x=>/^en[-_]US/i.test(x.lang));
+  u.lang='en-US';u.rate=rate;const e=NICE.map(n=>v.find(x=>n.test(x.name))).find(Boolean)||v.find(x=>x.default)||v[0];if(e)u.voice=e;
   let on=0;u.onstart=()=>{on=1;$('note').textContent=''};u.onerror=x=>{if(!/interrupted|canceled/.test(x.error)){on=1;$('note').textContent=noVoice}};
   say.u=u;synth.speak(u);clearTimeout(say.t);say.t=setTimeout(()=>{if(!on)$('note').textContent=noVoice},3500)}catch{$('note').textContent=noVoice}}
-const saySentence=()=>say(clue(W())?clue(W()).replace('_',W()):W());
+const saySentence=()=>speak('sentence',W());
 
 // Marks letters that differ, using the longest run of letters the two spellings share
 function diff(a,b){const x=[...a],y=[...b],lo=s=>s.toLowerCase(),m=x.map(()=>0),n=y.map(()=>0),T=Array.from({length:x.length+1},()=>Array(y.length+1).fill(0));
@@ -413,6 +425,7 @@ function draw(){
   $('answer').parentNode.hidden=done;$('answer').readOnly=phase==='right';type();
   $('go').textContent=phase==='ask'?'Check':phase==='copy'?'Check my copy':phase==='right'?(S.i+1<S.q.length?'Next word':'See my stars'):src==='daily'||src==='tricky'?'Back to the lessons':typeof src==='number'&&src+1<L.length?'Next lesson':'Practice again';
   $('out').innerHTML=S.html;
+  if(!done){fetchClip('word',w);fetchClip('sentence',S.q[S.i+1])}
   drawSaved()}
 function drawSaved(){const{src}=S;drawDaily();
   $('total').innerHTML=`<span class="stars"><svg class="on" viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg></span>${L.reduce((n,_,i)=>n+got(P.best[i]),0)} of ${L.length*3} stars`;
@@ -450,7 +463,7 @@ const show=e=>{if(innerWidth<=860||innerHeight<620)e.scrollIntoView({block:'star
 $('go').onclick=e=>{if(e.detail>1)e.preventDefault()}; // a double tap counts once
 // Holding Enter down must not skip past the feedback
 $('form').onkeydown=e=>{if(e.key==='Enter'&&e.repeat)e.preventDefault()};
-$('hear').onclick=()=>{say(W());$('answer').focus()};$('slow').onclick=()=>{say(W(),.45);$('answer').focus()};$('sent').onclick=()=>{saySentence();$('answer').focus()};
+$('hear').onclick=()=>{speak('word',W());$('answer').focus()};$('slow').onclick=()=>{speak('slow',W());$('answer').focus()};$('sent').onclick=()=>{saySentence();$('answer').focus()};
 $('peek').onclick=()=>{S.peeked=1;const w=W(),i=S.i,s=S;S.html='';$('out').innerHTML=`<p>Look closely. It hides in 3 seconds.</p>`+line(w,()=>'ok');$('answer').focus({preventScroll:true});show($('answer').parentNode);clearTimeout(say.p);say.p=setTimeout(()=>{if(S===s&&S.i===i&&S.phase==='ask')$('out').innerHTML='<p>Now spell it from memory.</p>'},3000)};
 const jump=()=>{$('practice').scrollIntoView();$('answer').focus({preventScroll:true});saySentence()};
 $('pick').onchange=e=>{const v=e.target.value;start(/^\d+$/.test(v)?+v:v);saySentence()};
