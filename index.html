@@ -82,6 +82,7 @@ h3.group{margin:30px 0 12px}
 #tricky{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#tricky b{background:var(--pink);border-radius:10px;padding:5px 13px;font-size:19px}
 .steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;padding:0;margin:24px 0 0;list-style:none}
 .steps b{display:block;font:600 27px Fredoka,Andika,sans-serif}.steps .tile{font-size:38px;margin-bottom:10px}
+.tipband{background:var(--m4);color:#fff}.tipband .wrap{display:flex;align-items:center;gap:clamp(20px,5vw,60px)}.tipband svg{flex:none;width:clamp(76px,13vw,140px)}.tipband h3{font-size:clamp(21px,3vw,28px);margin:12px 0 4px;color:#ffcf2b}.tipband p{font-size:19px;max-width:60ch}.tipband .small{font-size:15px;margin-top:12px}
 footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 .bit{position:absolute;top:-24px;width:13px;height:20px;border-radius:3px;pointer-events:none;animation:fall 2.6s ease-in forwards}@keyframes fall{to{translate:var(--x) 760px;rotate:700deg;opacity:.2}}
 @media(max-width:860px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.play{grid-template:"m" "c" "r"/minmax(0,1fr)}.pal svg{width:74px}}
@@ -151,6 +152,8 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 </div></section>
 <section class="band" id="method"><div class="wrap"><h2>How to learn a word that won’t stick</h2><ol class="steps">
 <li><span class="tile m0" aria-hidden="true">1</span><b>Look</b>Read the word and find the part that trips you up.</li><li><span class="tile m1" aria-hidden="true">2</span><b>Say</b>Say it in pieces, the way it’s spelled: Wed-nes-day.</li><li><span class="tile m2" aria-hidden="true">3</span><b>Cover</b>Hide it and picture the letters.</li><li><span class="tile m3" aria-hidden="true">4</span><b>Write</b>Write the whole word from memory.</li><li><span class="tile m4" aria-hidden="true">5</span><b>Check</b>Compare letter by letter, then try again tomorrow.</li></ol></div></section>
+<section class="band tipband" id="tip"><div class="wrap"><svg viewBox="0 0 120 160" aria-hidden="true"><path d="M60 6C29 6 8 29 8 57c0 21 12 31 20 43 4 6 5 11 6 16h52c1-5 2-10 6-16 8-12 20-22 20-43C112 29 91 6 60 6z" fill="#ffcf2b"/><path d="M60 6c31 0 52 23 52 51 0 21-12 31-20 43-4 6-5 11-6 16H72c22-28 26-74-12-110z" fill="#e9a900"/><path d="M44 116L38 72q11 10 22 0 11 10 22 0l-6 44" fill="none" stroke="#17202e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path d="M36 122h48v10H36zM40 136h40v9H40z" fill="#c9d1d6"/><path d="M48 149h24q-3 8-12 8t-12-8z" fill="#8f9aa2"/></svg>
+<div><h2>Spelling tip of the day</h2><h3 id="tipName">Q brings a friend</h3><p id="tipText">In almost every English word, the letter q is followed by u: queen, quick, equal.</p><p class="small">A new tip appears every day.</p></div></div></section>
 </main>
 <footer><div class="wrap">Your progress is saved only in this browser. American spellings are used.</div></footer>
 <script>{
@@ -293,6 +296,49 @@ const D=[
 "whether|I don’t know _ to go or stay.|This one has an h, unlike the weather outside.",
 "yesterday|It rained _."
 ];
+// Tip of the day at the bottom of the page: [title, tip]. Add as many as you like.
+const TIPS=[
+["Q brings a friend", "In almost every English word, the letter q is followed by u: queen, quick, equal."],
+["Words rarely end in v", "If you hear a v sound at the end, add a silent e: have, give, love, brave."],
+["Clap the parts", "Clap once for each beat in a long word, then spell one beat at a time: fan-tas-tic."],
+["Every beat needs a vowel", "Each beat of a word has at least one vowel, or a y acting like one. If a beat has none, a letter is missing."],
+["Say it the silly way", "Say a hard word the way it is spelled, even if it sounds funny: k-night, com-fort-able."],
+["Look for small words", "Many long words hide short ones. Hear is hiding in heard, and hen is hiding in kitchen."],
+["Learn the family", "If you can spell sign, you can spell signal, signature and design. Word families keep their letters."],
+["Let a cousin help", "Not sure about a quiet letter? Find a related word where you can hear it. The n in autumn is easy to hear in autumnal."],
+["Write it by hand", "Writing a word on paper makes you slow down and notice each letter."],
+["Practice a little, often", "Five minutes a day usually works better than an hour once a week."],
+["Come back tomorrow", "Practice a hard word today, tomorrow, and again next week. Spacing it out helps it stick."],
+["Circle the hard part", "Most misspelled words are only wrong in one spot. Find that spot and study just those letters."],
+["Test yourself", "Covering a word and spelling it from memory teaches you more than reading it over and over."],
+["Proofread backward", "Read your writing from the last word to the first. You will see each word instead of skimming the sentence."],
+["Don’t trust spell check alone", "Spell check often misses a real word in the wrong place, like form when you meant from."],
+["Keep a personal list", "Write down the words you actually get wrong. Learning those ten beats learning a hundred you already know."],
+["Full has two l’s, -ful has one", "Hopeful, helpful and playful all end with just one l."],
+["All loses an l", "When all joins the front of a word, it often drops an l: also, altogether, almighty."],
+["Till and until", "Till has two l’s. Until has only one."],
+["A lot is two words", "You wouldn’t write “alittle,” so don’t write “alot.”"],
+["All right is two words", "In careful writing, use all right, not alright."],
+["Lose or loose", "Lose has lost an o. Loose has room for two."],
+["Accept or except", "Accept means to take something. Except means leaving something out."],
+["Affect or effect", "Most of the time, affect is the action and effect is the end result."],
+["Principal or principle", "The principal of a school is your pal. A principle is a rule."],
+["Stationery or stationary", "Stationery with an e goes in an envelope. Stationary with an a means staying in one place."],
+["Advice or advise", "Advice is the thing you give. Advise is what you do. Listen for the s or z sound at the end."],
+["Apostrophes don’t make plurals", "One apple, two apples. No apostrophe is needed when there is just more than one."],
+["Whose apostrophe is it?", "For one owner, add ’s: the girl’s hat. For more than one girl, put it after the s: the girls’ hats."],
+["Could have, not could of", "Could’ve sounds like “could of,” but it is short for could have."],
+["-ceed, -cede or -sede", "Only three common words end in -ceed: succeed, proceed and exceed. Only supersede ends in -sede. The rest use -cede."],
+["Double after a short vowel", "A doubled consonant often keeps the vowel short: dinner and diner, supper and super."],
+["Ch or tch", "Right after one short vowel, use tch: catch, match. Common exceptions are much, such, rich and which."],
+["Add k before -ing", "When a word ends in c, add a k before -ing or -ed: picnic, picnicking."],
+["Some endings start with their own letter", "The ending -ness starts with n. So thin + ness has two n’s: thinness."],
+["Use i to replace y", "When y changes to i, the rest of the word stays put: lonely, loneliness."],
+["Ie changes to y", "Before -ing, ie turns into y: tie, tying, and lie, lying."],
+["Three letters, one sound", "Watch for igh, dge and tch. Each is three letters that work as a team."],
+["Make up a sentence", "Turn the letters into a sentence. For ocean: Only Cats’ Eyes Are Narrow."],
+["Mistakes are clues", "A wrong answer shows you exactly which letters to study next. That is progress."]
+];
 const info=Object.create(null);L.forEach(l=>l[3]=l[3].map(s=>{const[w,c,t]=s.split('|');info[w]={c,t};return w}));
 D.forEach((s,i)=>{const[w,c,t]=s.split('|');info[w]={c,t};D[i]=w});
 const KEY='spell-it-out';let P={best:{},tricky:{},own:'',l:0,daily:{}};
@@ -367,7 +413,8 @@ function drawSaved(){const{src}=S;drawDaily();
   $('total').innerHTML=`<span class="stars"><svg class="on" viewBox="0 0 24 24" aria-hidden="true">${STAR}</svg></span>${L.reduce((n,_,i)=>n+got(P.best[i]),0)} of ${L.length*3} stars`;
   $('map').innerHTML=G.map(([h,a,b])=>`<h3 class="group">${h}</h3><ul class="map">${L.slice(a,b).map((x,k)=>{const i=a+k;return`<li><button type="button" data-l="${i}" class="${i===src?'now':''}"><span class="pat m${i%6}" aria-hidden="true">${PAT[i]}</span><span class="txt"><b>${i+1}. ${x[0]}</b>${stars(got(P.best[i]))}</span></button></li>`}).join('')}</ul>`).join('');
   const t=Object.keys(P.tricky);$('tricky').innerHTML=t.length?t.map(x=>`<b>${esc(x)}</b>`).join(''):'<span>No missed words yet.</span>';$('trickyGo').disabled=!t.length}
-function drawDaily(){const t=today(),done=has(P.daily,t),n=streak(),sun=t-new Date().getDay(),wk=[0,1,2,3,4,5,6].map(i=>has(P.daily,sun+i));
+function drawDaily(){const t=today(),[tn,tt]=TIPS[t%TIPS.length],done=has(P.daily,t),n=streak(),sun=t-new Date().getDay(),wk=[0,1,2,3,4,5,6].map(i=>has(P.daily,sun+i));
+  $('tipName').textContent=tn;$('tipText').textContent=tt;drawDaily.day=t;
   $('dayText').textContent=done?`Done for today: ${P.daily[t]} of 5 on the first try. Five new words tomorrow.`:`Five words for ${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'})}`;
   $('streak').textContent=n?`${n}-day streak`:'Start a streak';
   $('week').innerHTML=wk.map((d,i)=>`<i class="${d?'did':''} ${sun+i===t?'today':''}">${d?'✓':'SMTWTFS'[i]}</i>`).join('');
@@ -420,6 +467,7 @@ $('dayGo').onclick=()=>{start('daily');jump()};
 // A tab left open overnight picks up the new day
 // Another tab saved: take its progress so this tab does not write over it
 addEventListener('storage',e=>{if(e.key===KEY&&e.newValue&&S){load();if(document.activeElement!==$('own'))$('own').value=P.own;drawSaved()}});
+setInterval(()=>{if(S&&drawDaily.day!==today())drawDaily()},30000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S)drawDaily()});
 $('trickyGo').onclick=()=>{start('tricky');jump()};
 $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addEventListener(e,type);
