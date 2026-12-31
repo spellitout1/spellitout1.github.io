@@ -395,7 +395,7 @@ function diff(a,b){const x=[...a],y=[...b],lo=s=>s.toLowerCase(),m=x.map(()=>0),
 const mag=(w,cls)=>[...w].map((c,i)=>c===' '?'<span class="gap"></span>':`<span class="tile ${cls(i)}">${esc(c)}</span>`);
 const line=(w,cls)=>`<div class="tiles" role="img" aria-label="${esc(w)}">${mag(w,cls).join('')}</div>`;
 // Remember the round in this tab, so a reload keeps your place
-const ROUND=KEY+'-round',keep=()=>{try{sessionStorage.setItem(ROUND,JSON.stringify({S,a:$('answer').value}))}catch{}};
+const ROUND=KEY+'-round',keep=()=>{try{sessionStorage.setItem(ROUND,JSON.stringify({S,held,a:$('answer').value}))}catch{}};
 function kept(){try{const d=JSON.parse(sessionStorage.getItem(ROUND)),r=d.S;return Array.isArray(r.q)&&typeof r.q[r.i]==='string'&&r.day===today()&&(typeof r.src!=='number'||L[r.src])?d:null}catch{return null}}
 function type(){keep();const a=$('answer'),v=a.value;if(S.phase==='right'){$('typed').innerHTML=mag(v,()=>'ok').join('');return}
   const t=mag(v,i=>'m'+i%6);if(document.activeElement===a)t.splice([...v.slice(0,a.selectionStart??v.length)].length,0,'<span class="cur"></span>');
@@ -404,7 +404,11 @@ const STAR='<path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18
 const got=b=>b==null?0:b>=8?3:b>=6?2:1,stars=n=>`<span class="stars" role="img" aria-label="${n} of 3 stars">${[1,2,3].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}">${STAR}</svg>`).join('')}</span>`;
 function party(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<46;i++){const b=document.createElement('i');b.className='bit m'+i%6;b.style.cssText=`left:${Math.random()*100}%;--x:${Math.random()*160-80}px;animation-delay:${Math.random()*.6}s`;document.querySelector('.hero').append(b);setTimeout(()=>b.remove(),3400)}}
 
-function start(src){const q=[...words(src)];if(!q.length)return;
+// An unfinished daily challenge waits here while the visitor does something else
+let held=null;const midDay=r=>r?.src==='daily'&&r.phase!=='done'&&r.day===today();
+function start(src){if(midDay(S))held=S;
+  if(src==='daily'&&midDay(held)){S=held;held=null;$('answer').value=S.phase==='right'?W():'';$('note').textContent='';draw();return}
+  const q=[...words(src)];if(!q.length)return;
   for(let i=q.length;i--;){const j=Math.random()*(i+1)|0;[q[i],q[j]]=[q[j],q[i]]}
   S={src,day:today(),q,n:q.length,i:0,phase:'ask',first:{},peeked:0,html:'',log:[],run:0,mood:'ask',msg:'Listen, then spell the word.'};if(typeof src==='number'){P.l=src;save()}
   $('answer').value='';$('note').textContent='';draw()}
@@ -437,7 +441,7 @@ function drawDaily(){const t=today(),[tn,tt]=TIPS[t%TIPS.length],done=has(P.dail
   $('streak').textContent=n?`${n}-day streak`:'Start a streak';
   $('week').innerHTML=wk.map((d,i)=>`<i class="${d?'did':''} ${sun+i===t?'today':''}">${d?'✓':'SMTWTFS'[i]}</i>`).join('');
   $('week').setAttribute('aria-label',`${wk.filter(Boolean).length} of 7 days done this week`);
-  $('dayGo').textContent=done?'Play it again':'Start';$('dayCopy').hidden=!done}
+  $('dayGo').textContent=midDay(S)||midDay(held)?'Keep going':done?'Play it again':'Start';$('dayCopy').hidden=!done}
 function result(ok){const w=W();S.log[S.i]=ok;S.run=ok?S.run+1:0;
   if(!has(S.first,w))S.first[w]=ok;
   if(ok){if(has(P.tricky,w)&&--P.tricky[w]<1)delete P.tricky[w]}
@@ -492,7 +496,7 @@ $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addE
 $('answer').onclick=e=>{const n=e.target.value.length;e.target.setSelectionRange(n,n);type()};
 document.querySelector('h1').innerHTML=['Spell','it','out'].map((w,k)=>`<span aria-hidden="true">${[...w].map((c,i)=>`<i class="m${[0,5,2,3,4,5,0,3,5,4][[0,5,7][k]+i]}">${c}</i>`).join('')}</span>`).join('');
 const hot=window.claude?.hot,boot=d=>{if(!d?.S?.q)d=kept();
-  if(d?.S?.q)try{S={log:[],run:0,mood:'ask',msg:'Listen, then spell the word.',first:{},html:'',...d.S};if(d.own!=null)$('own').value=d.own;$('answer').value=d.a||'';draw();return}catch{}
+  if(d?.S?.q)try{S={log:[],run:0,mood:'ask',msg:'Listen, then spell the word.',first:{},html:'',...d.S};if(d.own!=null)$('own').value=d.own;$('answer').value=d.a||'';held=d.held||null;draw();return}catch{}
   start(L[P.l]?P.l:0)};
 hot?.snapshot?.(()=>({S,a:$('answer').value,own:$('own').value}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
