@@ -10,7 +10,8 @@
 <meta property="og:image" content="https://spellitout1.github.io/preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Spell it out, in colorful letter magnets, next to a smiling pencil">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Spell it out","url":"https://spellitout1.github.io/","description":"Learn to spell for free. Hear a word, type it, and see which letters you missed. 28 short lessons, five new words every day, and practice with your own list. No sign-up.","inLanguage":"en-US"}</script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap">
+<!-- Loaded without holding up the page, so a slow or blocked font server never leaves it blank -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--bg:#fff;--ink:#17202e;--soft:#525c6b;--hero:#1d5fd0;--hero2:#2f70df;--card:#fff;--line:#a9c8f2;--red:#d3283c;--pink:#ffe0e3;--sun:#ffcf2b;--sunband:#ffcf2b;--good:#0a7a47;--edge:#dbe3ee;--hear:#1d5fd0;--hearink:#fff;--focus:#fff9e0;
 --m0:#d92d3f;--m1:#1c5fd6;--m2:#0a7f4b;--m3:#c94a08;--m4:#7a3cc2}
@@ -43,7 +44,7 @@ nav{display:flex;flex-wrap:wrap;gap:0 20px}nav a{color:#fff;padding:9px 0;text-u
 .card{grid-area:c;background:var(--card);color:var(--ink);border-radius:24px;padding:clamp(16px,2.6vw,32px);box-shadow:0 8px 0 #0003}
 .bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}
 select,textarea{font:inherit;color:inherit;background:var(--card);border:2px solid var(--edge);border-radius:12px;padding:9px 12px;min-height:46px;width:100%}
-.bar select{flex:1 1 210px;font-weight:700}
+.bar select{flex:1 1 210px;font-weight:700;-webkit-appearance:none;appearance:none;padding-right:42px;background:linear-gradient(45deg,#0000 50%,currentColor 50%) right 21px center/8px 8px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 50%) right 14px center/8px 8px no-repeat,var(--card)}
 #dots{display:flex;gap:5px;margin:14px 0 0}#dots i{flex:1;height:10px;border-radius:5px;background:var(--edge)}#dots .y{background:var(--good)}#dots .n{background:var(--red)}#dots .now{background:var(--sun);outline:2px solid var(--ink)}
 button{font-size:17px;font-weight:600;min-height:46px;padding:8px 18px;border-radius:23px;border:2px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:hover{border-color:currentColor}button:disabled{opacity:.45;cursor:default}
@@ -64,7 +65,7 @@ button.go{background:var(--sun);border-color:var(--sun);color:#17202e;box-shadow
 .cur{width:4px;height:1.36em;border-radius:2px;background:var(--ink);animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 .hint{color:var(--soft);font-size:.62em;align-self:center;padding-left:.2em}
 #answer{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;border:0;cursor:text}
-#out{margin-top:16px}#out .tiles{font-size:clamp(24px,5vw,38px);margin:8px 0 12px}#out p+p{margin-top:8px}
+#out{margin-top:16px}#out:not(:empty){margin-bottom:18px}#out .tiles{font-size:clamp(24px,5vw,38px);margin:8px 0 12px}#out p+p{margin-top:8px}
 #note{color:var(--red);margin-top:8px}
 .stars{display:inline-flex;gap:3px}.stars svg{width:1.3em;height:1.3em;fill:var(--edge)}.stars .on{fill:#f2b200}
 #out .stars{font-size:46px;margin:4px 0}.num{font-size:26px;font-weight:600}
@@ -93,6 +94,7 @@ footer{background:var(--hero);color:#fff;padding-block:22px;font-size:15px}
 <main><div class="hero"><svg class="deco" aria-hidden="true"><text x="-3%" y="310">a</text><text x="34%" y="190">g</text><text x="78%" y="300">B</text><text x="8%" y="640">e</text><text x="86%" y="680">k</text></svg>
 <div class="wrap"><header class="head"><h1 aria-label="Spell it out">Spell it out</h1><nav aria-label="Sections"><a href="#lessons">Lessons</a><a href="#my-words">My words</a><a href="#method">Study tips</a></nav></header>
 <section class="daily" id="daily"><div><h2>Daily challenge</h2><p id="dayText"></p></div><div class="wk"><b id="streak"></b><span id="week" role="img"></span></div><div class="row"><button class="go" id="dayGo" type="button">Start</button><button id="dayCopy" type="button" hidden>Copy my score</button></div></section>
+<noscript><p class="rule">Practice needs JavaScript turned on in your browser. You can still read all the spelling rules below.</p></noscript>
 <div class="play" id="practice">
 <div class="pal"><svg id="pal" class="ask" viewBox="0 0 140 210" aria-hidden="true">
 <path d="M33 118Q8 122 6 96M107 118Q134 116 134 90" fill="none" stroke="#17202e" stroke-width="6" stroke-linecap="round"/>
@@ -380,7 +382,10 @@ function diff(a,b){const x=[...a],y=[...b],lo=s=>s.toLowerCase(),m=x.map(()=>0),
 // Letters as magnets; cls(i) gives each one its color
 const mag=(w,cls)=>[...w].map((c,i)=>c===' '?'<span class="gap"></span>':`<span class="tile ${cls(i)}">${esc(c)}</span>`);
 const line=(w,cls)=>`<div class="tiles" role="img" aria-label="${esc(w)}">${mag(w,cls).join('')}</div>`;
-function type(){const a=$('answer'),v=a.value;if(S.phase==='right'){$('typed').innerHTML=mag(v,()=>'ok').join('');return}
+// Remember the round in this tab, so a reload keeps your place
+const ROUND=KEY+'-round',keep=()=>{try{sessionStorage.setItem(ROUND,JSON.stringify({S,a:$('answer').value}))}catch{}};
+function kept(){try{const d=JSON.parse(sessionStorage.getItem(ROUND)),r=d.S;return Array.isArray(r.q)&&typeof r.q[r.i]==='string'&&r.day===today()&&(typeof r.src!=='number'||L[r.src])?d:null}catch{return null}}
+function type(){keep();const a=$('answer'),v=a.value;if(S.phase==='right'){$('typed').innerHTML=mag(v,()=>'ok').join('');return}
   const t=mag(v,i=>'m'+i%6);if(document.activeElement===a)t.splice([...v.slice(0,a.selectionStart??v.length)].length,0,'<span class="cur"></span>');
   $('typed').innerHTML=t.join('')+(v?'':'<span class="hint">Type the word</span>')}
 const STAR='<path d="M12 1.500l3.200 6.800 7.300 1-5.300 5.200 1.300 7.400L12 18.300l-6.500 3.600 1.300-7.400L1.500 9.300l7.300-1z"/>';
@@ -430,7 +435,7 @@ $('form').onsubmit=e=>{e.preventDefault();const a=$('answer'),w=W();
     if(S.i+1<S.q.length){S.i++;S.phase='ask';S.html='';S.mood='ask';S.msg=S.first[W()]===false?'This one is back. You can do it.':'Listen, then spell the word.';S.peeked=0;a.value='';draw();a.focus({preventScroll:true});show($('clue'));saySentence()}
     else{const r=Object.values(S.first).filter(Boolean).length;if(typeof S.src==='number')P.best[S.src]=Math.max(P.best[S.src]||0,r);if(S.src==='daily'&&!has(P.daily,S.day))P.daily[S.day]=r;save();
       const m=Object.keys(S.first).filter(x=>!S.first[x]);S.phase='done';S.mood='yes';S.msg=m.length?'Round finished. Nice work!':'A perfect round!';
-      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'&&P.daily[S.day]!==r?`<p>Your score for the day is still ${P.daily[S.day]} of 5, from your first round.</p>`:'')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}${S.day===today()?'Come back tomorrow for five new words.':'Five new words are ready now.'}</p>`:'')+(S.src==='daily'||typeof S.src==='number'?'<p><button type="button" id="copy">Copy my score</button></p>':'')+'<br>';party();draw()}
+      S.html=(typeof S.src==='number'?stars(got(r)):'')+`<p class="num">${r} of ${S.n} right on the first try</p>`+(m.length?`<p>Look at these again tomorrow: <b>${m.map(esc).join(', ')}</b></p>`:'<p>You didn’t miss any.</p>')+(S.src==='daily'&&P.daily[S.day]!==r?`<p>Your score for the day is still ${P.daily[S.day]} of 5, from your first round.</p>`:'')+(S.src==='daily'?`<p>${streak()>1?`That’s ${streak()} days in a row. `:''}${S.day===today()?'Come back tomorrow for five new words.':'Five new words are ready now.'}</p>`:'')+(S.src==='daily'||typeof S.src==='number'?'<p><button type="button" id="copy">Copy my score</button></p>':'');party();draw()}
     return}
   if(!clean(a.value)){a.focus();return}
   const ok=norm(a.value)===norm(w),tip=(info[w]?.t?`<p>${esc(info[w].t)}</p>`:'')+(ok&&/^\p{Lu}/u.test(w)&&!/^\p{Lu}/u.test(clean(a.value))?`<p>Remember the capital letter: <b>${esc(w)}</b>.</p>`:'');
@@ -473,7 +478,12 @@ $('trickyGo').onclick=()=>{start('tricky');jump()};
 $('answer').oninput=type;for(const e of['focus','blur','keyup'])$('answer').addEventListener(e,type);
 $('answer').onclick=e=>{const n=e.target.value.length;e.target.setSelectionRange(n,n);type()};
 document.querySelector('h1').innerHTML=['Spell','it','out'].map((w,k)=>`<span aria-hidden="true">${[...w].map((c,i)=>`<i class="m${[0,5,2,3,4,5,0,3,5,4][[0,5,7][k]+i]}">${c}</i>`).join('')}</span>`).join('');
-const hot=window.claude?.hot,boot=d=>{if(d?.S?.q){S={log:[],run:0,mood:'ask',msg:'Listen, then spell the word.',...d.S};$('own').value=d.own;$('answer').value=d.a;draw()}else start(L[P.l]?P.l:0)};
+const hot=window.claude?.hot,boot=d=>{if(!d?.S?.q)d=kept();
+  if(d?.S?.q)try{S={log:[],run:0,mood:'ask',msg:'Listen, then spell the word.',first:{},html:'',...d.S};if(d.own!=null)$('own').value=d.own;$('answer').value=d.a||'';draw();return}catch{}
+  start(L[P.l]?P.l:0)};
 hot?.snapshot?.(()=>({S,a:$('answer').value,own:$('own').value}));
 hot?.ready?hot.ready(boot):boot(hot?.data);
+// Go to a linked section once the page is built, and again when the fonts arrive and move things, unless the visitor has scrolled
+if(location.hash.length>1){let moved=0;for(const e of['wheel','touchstart','keydown','pointerdown'])addEventListener(e,()=>moved=1,{once:true,passive:true});
+  const go=()=>{if(!moved)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})};go();addEventListener('load',()=>document.fonts?.ready.then(go))}
 }</script></body></html>
